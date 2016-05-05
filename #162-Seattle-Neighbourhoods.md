@@ -1,6 +1,10 @@
 #The Issue
 A multi-part [issue](https://github.com/whosonfirst/whosonfirst-data/issues/162) was apparent in the WOF record for the Seattle neighbourhood of `Capitol Hill`. Most notably, three separate records appeared in our WOF dataset - `id:85807733`, `id:85882415`, and `id:85809401` - each with a geometry for a portion of the true Capitol Hill neighbourhood geometry. A workflow was necessary to not only merge these three separate geometries into a single, new record for Capitol Hill, but to also deprecate records deemed incorrect and attach and/or modify values to appropriate records. 
 
+  - Capitol Hill: https://whosonfirst.mapzen.com/spelunker/id/85809401/
+  - Capit**a**l Hill (misspelling): https://whosonfirst.mapzen.com/spelunker/id/85882415/
+  - Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
+
 #Workflow
 ##Which Record Should Contain Capitol Hill Data?
 Each WOF record has a `GN:Name` field associated to the [GeoNames](http://www.geonames.org/) service; after reviewing the three current geojson records' `GN:Name` field, the `id:85882415` record was used as the combined Capitol Hill record because it had the correct `GN:Name` identifier for the Capitol Hill neighbourhood.
