@@ -20,8 +20,9 @@ Action plan:
   - **Actions:**
   - Treat this feature as neighbourhood of record.
   - Fix it's name. 
-  - Supersede 85809401 into this record.**
+  - Supersede 85809401 into this record.
   - Aggregate all geoms from 401 and 415 and 773 into this geometry.
+  - Because we're merging other records into this one, it's eligible for being superseded by itself. But since we're only dealing with children, let's skip creating a new superseded-with-self relationship.
 - Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
   - **Actions:** 
   - Change placetype to `microhood`, and add geometry to parent Capitol Hill. 
