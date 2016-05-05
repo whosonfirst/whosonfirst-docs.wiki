@@ -6,8 +6,18 @@ A multi-part [issue](https://github.com/whosonfirst/whosonfirst-data/issues/162)
   - Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
 
 #Workflow
+
 ##Which Record Should Contain Capitol Hill Data?
 Each WOF record has a `GN:Name` field associated to the [GeoNames](http://www.geonames.org/) service; after reviewing the three current geojson records' `GN:Name` field, the `id:85882415` record was used as the combined Capitol Hill record because it had the correct `GN:Name` identifier for the Capitol Hill neighbourhood.
+
+Action plan:
+
+- Capitol Hill: https://whosonfirst.mapzen.com/spelunker/id/85809401/
+  Action: **Depreciate this feature**
+- Capit**a**l Hill (misspelling): https://whosonfirst.mapzen.com/spelunker/id/85882415/
+  Action: **Treat this feature as neighbourhood of record**
+- Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
+  Action: **Change placetype to `microhood`, and add geometry to parent Capitol Hill**
 
 HOWEVER, this geometry edit is deemed a 'Significant Event', so the the `id:85882415` record was copied into a completely new record, `id:772967579`. [Brooklyn Integers](http://www.brooklynintegers.com/create/) was used to created a unique repository number to house the new record of `id:772967579`.
 
