@@ -12,18 +12,18 @@ Each WOF record has a `GN:Name` field associated to the [GeoNames](http://www.ge
 
 Action plan:
 
-- Capitol Hill: https://whosonfirst.mapzen.com/spelunker/id/85809401/
+- [Capitol Hill:](https://whosonfirst.mapzen.com/spelunker/id/85809401/)
   - **Actions:**
   - Depreciate this feature.
-  - Supersede_by 85882415.
-- Capit**a**l Hill (misspelling): https://whosonfirst.mapzen.com/spelunker/id/85882415/
+  - Supersede_by `id:85882415`.
+- [Capit**a**l Hill (misspelling):](https://whosonfirst.mapzen.com/spelunker/id/85882415/)
   - **Actions:**
   - Treat this feature as neighbourhood of record.
   - Fix it's name. 
-  - Supersede 85809401 into this record.
-  - Aggregate all geoms from 401 and 415 and 773 into this geometry.
+  - Supersede `id:85809401` into this record.
+  - Aggregate all geometries from `id:85809401` and `id:85882415` and `id:85807733` into this geometry.
   - Because we're merging other records into this one, it's eligible for being superseded by itself. But since we're only dealing with children, let's skip creating a new superseded-with-self relationship.
-- Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
+- [Broadway:](https://whosonfirst.mapzen.com/spelunker/id/85807733/)
   - **Actions:** 
   - Change placetype to `microhood`, and add geometry to parent Capitol Hill. 
   - Because of the place type change, also need to be superseded_by it's new `neighbourhood` self.
