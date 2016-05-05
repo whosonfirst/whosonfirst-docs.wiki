@@ -13,11 +13,19 @@ Each WOF record has a `GN:Name` field associated to the [GeoNames](http://www.ge
 Action plan:
 
 - Capitol Hill: https://whosonfirst.mapzen.com/spelunker/id/85809401/
-  - Action: **Depreciate this feature. Supersede_by 85882415.**
+  - **Actions:**
+  - Depreciate this feature.
+  - Supersede_by 85882415.
 - Capit**a**l Hill (misspelling): https://whosonfirst.mapzen.com/spelunker/id/85882415/
-  - Action: **Treat this feature as neighbourhood of record, and fix it's name. Supersede 85809401 into this record.**
+  - **Actions:**
+  - Treat this feature as neighbourhood of record.
+  - Fix it's name. 
+  - Supersede 85809401 into this record.**
+  - Aggregate all geoms from 401 and 415 and 773 into this geometry.
 - Broadway: https://whosonfirst.mapzen.com/spelunker/id/85807733/
-  - Action: **Change placetype to `microhood`, and add geometry to parent Capitol Hill. Because of the place type change, also need to be superseded_by it's new `neighbourhood` self.**
+  - **Actions:** 
+  - Change placetype to `microhood`, and add geometry to parent Capitol Hill. 
+  - Because of the place type change, also need to be superseded_by it's new `neighbourhood` self.
 
 HOWEVER, this geometry edit is deemed a 'Significant Event', so the the `id:85882415` record was copied into a completely new record, `id:772967579`. [Brooklyn Integers](http://www.brooklynintegers.com/create/) was used to created a unique repository number to house the new record of `id:772967579`.
 
