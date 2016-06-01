@@ -58,7 +58,7 @@ This work was done in a text editor using the Find and Replace function, but new
 
 #Off to S3 We Go
 
-Once the new geojson file of Belgian `localadmin` records was created, the file was placed into the AWS S3 bucket for integration into WOF. 
+Once the new geojson file of Belgian `localadmin` records was created, the file was placed into the [AWS S3 Dropbox](https://whosonfirst.mapzen.com.s3.amazonaws.com/misc/Issue288_Bel_localadmin_import.geojson) for integration into WOF. 
 
 _(More information to come in this section)_
 
