@@ -1,1 +1,1 @@
-Text.
+Placeholder for blog text
