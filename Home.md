@@ -6,4 +6,4 @@ Welcome to the whosonfirst-docs wiki!
 
 * [#288-Belgian-Localadmins](https://github.com/whosonfirst/whosonfirst-docs/wiki/%23288-Creating-new-localadmin-records-in-Belgium)
 
-* [#125-SanFrancisco-Neighbourhoods](https://github.com/whosonfirst/whosonfirst-docs/wiki/%23288-Creating-new-localadmin-records-in-Belgium)
+* [#125-SanFrancisco-Neighbourhoods](https://github.com/whosonfirst/whosonfirst-docs/wiki/%23125-San-Francisco-Neighbourhoods)
