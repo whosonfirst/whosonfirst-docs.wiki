@@ -56,7 +56,7 @@ It is important to keep as much of the original data as possible - WOF is concer
 
 This work was done in a text editor using the Find and Replace function, but new fields could have been created within QGIS. To do this, a new column could be created and the Field Calculator could populate the new column's values with values of the old column.
 
-#Off to S3 We Go
+#Off to the S3 Dropbox We Go
 
 Once the new geojson file of Belgian `localadmin` records was created, the file was placed into the [AWS S3 Dropbox](https://whosonfirst.mapzen.com.s3.amazonaws.com/misc/Issue288_Bel_localadmin_import.geojson) for integration into WOF. 
 
