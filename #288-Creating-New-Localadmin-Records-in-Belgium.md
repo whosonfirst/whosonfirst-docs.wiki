@@ -44,7 +44,7 @@ The `key` field should always be populated with "id".
 
 #Standardizing Data for WOF
 
-The attribute fields are shown in the first photo below. These attributes needed to be converted into a WOF-readable format. Essentially, the new attribute fields will be converted to lowercase characters and the prefix of `begov:` (created in our new source json) will be appended to each. Additionally, since the data source included a transliterated ASCII name of each record, a new `wof:name` field was created equal to the `NAAM` field.
+The attribute fields are shown in the first screenshot below. These attributes needed to be converted into a WOF-readable format. Essentially, the new attribute fields will be converted to lowercase characters and the prefix of `begov:` (created in our new source json) will be appended to each. Additionally, since the data source included a transliterated ASCII name of each record, a new `wof:name` field was created equal to the `NAAM` field.
 
 It is important to keep as much of the original data as possible - WOF is concerned with retaining as much of the original data as possible in case it is needed in the future.
 
