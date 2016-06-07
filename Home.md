@@ -2,7 +2,7 @@ Welcome to the whosonfirst-docs wiki!
 
 # Best Practices
 
-* ["Significant Changes" - that should prompt a supersede / supersedes event]()
+* ["Significant Changes" - that should prompt a supersede / supersedes event](https://github.com/whosonfirst/whosonfirst-docs/wiki/Significant-Events)
 
 # Issue Log
 
