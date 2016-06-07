@@ -1,5 +1,9 @@
 Welcome to the whosonfirst-docs wiki!
 
+# Best Practices
+
+* "Significant Changes" - that should prompt a supersede / supersedes event.
+
 # Issue Log
 
 * [#162-Seattle-Neighbourhoods](https://github.com/whosonfirst/whosonfirst-docs/wiki/%23162-Seattle-Neighbourhoods)
