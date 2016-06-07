@@ -5,7 +5,7 @@ _In Progress_
 
 This document is meant to describe what changes to WOF records would be deemed a "Significant Event" and the workflows around such changes.
 
-The world is in a state of constant change, causing us to constantly change our WOF records. With some record updates (like most changes to `wof:name` fields) a simple field update and update to the`lastmodified` date field is sufficient. However, if a WOF record is updated due to a "Significant Event," a new record will be made and the following updates should be made:
+As the world is in a state of constant change, WOF records are constantly changing. With certain record updates (like most changes to `wof:name` fields), a simple field update and update to the`lastmodified` date field is sufficient. However, if a WOF record is updated due to a "Significant Event," a new record will be made and the following updates should be made:
 
 #####Existing/Old Record
 * Update the `superseded_by` field to include the new record's ID.
