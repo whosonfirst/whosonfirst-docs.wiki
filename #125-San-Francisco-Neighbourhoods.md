@@ -327,7 +327,13 @@ Fortunately, the geometry of San Francisco is accurate and needed no changes. Ho
 
 ##Outliers
 
-In addition to the updates above, a few one-off changes needed to be done, too. Two records needed to be deprecated and one record within Daly City with an incorrect parenting in San Francisco needed to have its hierarchy and parented_by fields updated to include Daly City and remove San Francisco.
+In addition to the updates above, a few one-off changes needed to be done to fix issues we haven't already discussed. 
+
+* The Westlake neighbourhood in Daly City had an incorrect parenting of San Francisco. This record needed to have its `hierarchy` and `parented_by` fields updated to replace the ID for Daly City with the ID for San Francsico. This would qualify as a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
+* The Transmission neighbourhood in San Francisco need to be deprecated and given an `mz:is_funky` value of `1`, as it is not a neighbourhood of San Francisco. Alternatively, this record could have been "demoted" to a microhood if it was deemed a valid microhood.
+* The Ft. Winfield Scott neighbourhood in Marin needed to be updated with a new geometry and correct parenting (similar to Westlake). This was also a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
+
+We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values. These values should be consistent across placetypes, as they are used to determine at what zoom level the name label will appear.
 
 
 ##Conclusion
