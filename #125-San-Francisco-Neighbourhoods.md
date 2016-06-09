@@ -42,13 +42,13 @@ While Who’s On First uses Quattroshapes geometries for most neighbourhoods glo
 
 In the image below, Zetashapes geometries are displayed in light red with slim black boundaries and SF OpenData geometries are displayed as a blue boundary.
 
-<img width="500" alt="screen shot 2016-06-07 at 3 04 35 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876259/4dc07966-2cc1-11e6-8cf6-d692fbfdbf17.png">
+<img width="740" alt="screen shot 2016-06-07 at 3 04 35 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876259/4dc07966-2cc1-11e6-8cf6-d692fbfdbf17.png">
 
 _(Photo: Comparison of Zetashape and SF OpenData geometries)_
 
 From the Who's On First repository for San Francisco, a total of 156 records for neighbourhoods were collected. QGIS was used to preview Who’s On First neighbourhood shapes using Zetashapes geometries (below).
 
-<img width="500" alt="screen shot 2016-06-01 at 1 56 54 pm" src="https://cloud.githubusercontent.com/assets/18567700/15725440/c1791a04-2800-11e6-862b-0966c9402369.png">
+<img width="740" alt="screen shot 2016-06-01 at 1 56 54 pm" src="https://cloud.githubusercontent.com/assets/18567700/15725440/c1791a04-2800-11e6-862b-0966c9402369.png">
 
 _(Photo: San Francisco neighbourhood records in Who's On First)_
 
@@ -66,7 +66,7 @@ Once we've retrived all neighbourhood shapes in San Francisco, they were placed 
 * **3** - Macrohood.
 * **4** - Deprecate.
 
-<img width="750" alt="screen shot 2016-06-08 at 5 09 01 pm" src="https://cloud.githubusercontent.com/assets/18567700/15915150/b6463fea-2d9b-11e6-855c-f6736773b948.png">
+<img width="740" alt="screen shot 2016-06-08 at 5 09 01 pm" src="https://cloud.githubusercontent.com/assets/18567700/15915150/b6463fea-2d9b-11e6-855c-f6736773b948.png">
 
 _(Photo: Assigning records' status in QGIS)_
 
@@ -123,15 +123,17 @@ Now that the SF OpenData geometries have been adjusted and reflect the geometrie
 
 <img width="750" alt="screen shot 2016-06-08 at 4 57 34 pm" src="https://cloud.githubusercontent.com/assets/18567700/15914947/124837aa-2d9a-11e6-95e7-52ccabbbceca.png">
 
+_(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
+
 Also, note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City shape shifted slightly to include one block and remove another.
 
-![microhood-cuts](https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif) 
+<img width="740" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif">
 
-_(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
+_(GIF: Neighbourhood geometries being cut to become new microhood geometries)_
 
 This work was done using the Split Features tool in the Advanced Digitizing Toolbar in QGIS. This toolbar does not automatically appear in QGIS; to access the Advanced Editor Toolbar (below), we'll need to enable it under QGIS's View tab. Navigate to the View tab in QGIS and select `Toolbars` > `Advanced Digitiing Toolbar`. 
 
-<img width="690" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15945980/a257fb8c-2e49-11e6-911b-a3cbd671d7ec.png">
+<img width="740" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15945980/a257fb8c-2e49-11e6-911b-a3cbd671d7ec.png">
 
 _(Photo: Advanced Digitizing Toolbar in QGIS)_
 
@@ -343,4 +345,4 @@ This was an exercise in data curation and data management that will undoubtedly 
 
  Please remember - some of this work is automated and some of this work is not. Please contact us via an [issue](https://github.com/whosonfirst/whosonfirst-data/issues/new) or an [email](stephen.epps@mapzen.com) to work through the best approach for your city.
 
-Happy mapping!
+**Happy mapping!**
