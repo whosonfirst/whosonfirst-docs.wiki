@@ -4,8 +4,8 @@ The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending 
 
 **Why are neighbourhoods important?**
 
-* **Labelling.** When we use a mapping application, we want neighbourhoods to be labeled on the map (in the right place and at the right zoom)
-* **Ability to search.** Neighbourhoods should be searchable (with the ability to know how large the feature is and fit it into view)
+* **Labelling.** When we use a mapping application, we want neighbourhoods to be labeled on the map (in the right place and at the right zoom).
+* **Ability to search.** Neighbourhoods should be searchable (with the ability to know how large the feature is and fit it into view).
 * **Browsing venues.** We should be able to browse venues by neighbourhood.
 
 ![15876578760_16eec7a352_o](https://cloud.githubusercontent.com/assets/18567700/15939836/68203148-2e2e-11e6-914a-a03fe7ac536c.jpg)
