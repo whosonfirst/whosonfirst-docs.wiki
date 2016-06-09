@@ -117,13 +117,13 @@ Well, there are three options for these 65 leftover records:
 Note: When we update Who's On First neighbourhoods to default to a new geometry, we also need to preserve the earlier Zetashapes geometry as an alt-geometry. An alt-geometry is a dedicated Who's On First record that only contains source information and a geometry - check out an example of an alt-geometry [here](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583-alt-mapzen.geojson).
 
 
-![microhood-cuts](https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif) 
-
-
 Now that the SF Open Data geometries have been adjusted and reflect the geometries that we want to import into the Who's On First Data repository, our leftover Who's On First neighbourhood records in San Francisco need to be adjusted to align with the SF Open Data geometries. This is important because microhoods should generally not overlap neighbourhoods. In every case of a "leftover" WOF neighbourhood record, the microhood bled into an adjacent neighbourhood. As you can see below, the microhoods (filled color) were clipped in QGIS to align with new SF Open Data geometries (blue borders). 
 
-
 <img width="740" alt="screen shot 2016-06-08 at 4 57 34 pm" src="https://cloud.githubusercontent.com/assets/18567700/15914947/124837aa-2d9a-11e6-95e7-52ccabbbceca.png">
+
+Also note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City shape shifted slightly to include one block and remove another.
+
+![microhood-cuts](https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif) 
 
 _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
 
