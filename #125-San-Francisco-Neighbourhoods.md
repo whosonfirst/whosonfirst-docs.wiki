@@ -60,9 +60,17 @@ You might notice the general shape of San Francisco present in the above image, 
 
 To actually gather these records, a script and meta file (easily cloned from our [Who's On First Data repository](www.github.com/whosonfirst/whosonfirst-data) and [Who's On First Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils/tree/master/scripts)) were used. By entering the following string in the terminal from the Utils scripts folder, we are able to download a geojson file of all neighbourhood records in San Francisco:
  
->`python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-county-latest.csv -o ~/Desktop/MoldovaCounties_all.geojson --slim --slim-template full -f 85633287`
+>python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-county-latest.csv -o ~/Desktop/MoldovaCounties_all.geojson --slim --slim-template full -f 85633287
 
-<img width="1382" alt="screen shot 2016-06-08 at 5 09 01 pm" src="https://cloud.githubusercontent.com/assets/18567700/15915150/b6463fea-2d9b-11e6-855c-f6736773b948.png">
+Once we've retrived all neighbourhood shapes in San Francisco, they were placed in a QGIS document (below) and given a new numerical field titled "status". The status values were color-coded to display the following options for each of our Who's On First neighbourhood records:
+
+* **0** - Questionable Microhood.
+* **1** - Not a Microhood.
+* **2** - Microhood!.
+* **3** - Macrohood.
+* **4** - Deprecate.
+
+<img width="750" alt="screen shot 2016-06-08 at 5 09 01 pm" src="https://cloud.githubusercontent.com/assets/18567700/15915150/b6463fea-2d9b-11e6-855c-f6736773b948.png">
 
 _(Photo: Assigning records' status in QGIS)_
 
@@ -88,8 +96,8 @@ For example, QGIS's join tool did not map a value of `Haight Ashbury` to a value
 
 After the two datasets were joined to eachother based on their respective names, the existing `wof:id` fields in the Who's On First records were assigned to the new SF Open Data geometries. After comparing, *96* of *117* new SF Open Data records were assigned a `wof:id`. Next, we need to assing each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new WOF records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly.
 
-<img width="102" alt="screen shot 2016-06-07 at 3 12 23 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876428/3f3a2972-2cc2-11e6-997b-20f44088dada.png">
-<img width="101" alt="screen shot 2016-06-07 at 3 12 42 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876429/3f5872ba-2cc2-11e6-9086-ae62efa2cfa4.png">
+<img width="100" alt="screen shot 2016-06-07 at 3 12 23 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876428/3f3a2972-2cc2-11e6-997b-20f44088dada.png">
+<img width="100" alt="screen shot 2016-06-07 at 3 12 42 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876429/3f5872ba-2cc2-11e6-9086-ae62efa2cfa4.png">
 
 _(Photo: Comparison of WOF and SF OpenData name attributes)_
 
@@ -119,7 +127,7 @@ Note: When we update Who's On First neighbourhoods to default to a new geometry,
 
 Now that the SF Open Data geometries have been adjusted and reflect the geometries that we want to import into the Who's On First Data repository, our leftover Who's On First neighbourhood records in San Francisco need to be adjusted to align with the SF Open Data geometries. This is important because microhoods should generally not overlap neighbourhoods. In every case of a "leftover" WOF neighbourhood record, the microhood bled into an adjacent neighbourhood. As you can see below, the microhoods (filled color) were clipped in QGIS to align with new SF Open Data geometries (blue borders). 
 
-<img width="740" alt="screen shot 2016-06-08 at 4 57 34 pm" src="https://cloud.githubusercontent.com/assets/18567700/15914947/124837aa-2d9a-11e6-95e7-52ccabbbceca.png">
+<img width="750" alt="screen shot 2016-06-08 at 4 57 34 pm" src="https://cloud.githubusercontent.com/assets/18567700/15914947/124837aa-2d9a-11e6-95e7-52ccabbbceca.png">
 
 Also note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City shape shifted slightly to include one block and remove another.
 
