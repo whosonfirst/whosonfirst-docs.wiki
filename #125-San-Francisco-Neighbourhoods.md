@@ -1,6 +1,6 @@
 #The Wonderful World of San Francisco
 
-The [Who's On First]() project is not pretending to be the authority of truth, but rather a home for data from various sources and a project that we hope generates discussion. Neighbourhoods are the places where we live and work in cities; _the more neighbourhood data, the better._
+The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending to be the authority of truth, but rather a home for data from various sources and a project that we hope generates discussion. Neighbourhoods are the places where we live and work in cities; _the more neighbourhood data, the better._
 
 **Why are neighbourhoods important?**
 
@@ -9,7 +9,7 @@ The [Who's On First]() project is not pretending to be the authority of truth, b
 * **Browsing venues.** We should be able to browse venues by neighbourhood.
 
 ![15876578760_16eec7a352_o](https://cloud.githubusercontent.com/assets/18567700/15939836/68203148-2e2e-11e6-914a-a03fe7ac536c.jpg)
-_Photo Credit: [Travis Wise](https://www.flickr.com/photos/photographingtravis/15876578760/in/photolist-qbXBJy-wS7pFF-2XzRnL-HbtCbX-rbmAJj-7dPz43-9Py6me-hEkAuS-8gihrC-8BCzsr-uVZPsT-92LBPi-Ecaiho-HDBW9C-7dPw9s-exakrT-dNzgiu-aJaiTz-nK4F3y-FtbMW-bywi7N-hzeCpW-8HXuPC-jeVkWQ-uiA2S7-pzMxbL-bjH5AC-bsyv8U-keLDPc-gWDhS-xadSek-nQz7At-brj2fe-wuPTK4-4856y6-pdYCPT-wSCsAz-FtesM-7j84Hs-dqBe97-5RT97n-fzhNSx-4heGvv-fKii4T-nqgSDG-xpnL1d-dHcAn7-pQYC72-9wduZD-wuF3bm_)_
+_Photo Credit: [Travis Wise, Flickr](https://www.flickr.com/photos/photographingtravis/15876578760/in/photolist-qbXBJy-wS7pFF-2XzRnL-HbtCbX-rbmAJj-7dPz43-9Py6me-hEkAuS-8gihrC-8BCzsr-uVZPsT-92LBPi-Ecaiho-HDBW9C-7dPw9s-exakrT-dNzgiu-aJaiTz-nK4F3y-FtbMW-bywi7N-hzeCpW-8HXuPC-jeVkWQ-uiA2S7-pzMxbL-bjH5AC-bsyv8U-keLDPc-gWDhS-xadSek-nQz7At-brj2fe-wuPTK4-4856y6-pdYCPT-wSCsAz-FtesM-7j84Hs-dqBe97-5RT97n-fzhNSx-4heGvv-fKii4T-nqgSDG-xpnL1d-dHcAn7-pQYC72-9wduZD-wuF3bm_)_
 
 In the case of San Francisco, our neighbourhood data had some inconsistent data; neighbourhoods that did not fall within the city boundary were associated to San Francisco, macrohoods and microhoods were classified as neighbourhoods, and boundaries were offset. 
 
@@ -52,6 +52,7 @@ _(Photo: Comparison of Zetashape and SF OpenData geometries)_
 From the Who's On First repository for San Francisco, a total of 156 records for neighbourhoods were collected. QGIS was used to preview Who’s On First neighbourhood shapes using Zetashapes geometries (below).:
 
 <img width="500" alt="screen shot 2016-06-01 at 1 56 54 pm" src="https://cloud.githubusercontent.com/assets/18567700/15725440/c1791a04-2800-11e6-862b-0966c9402369.png">
+
 _(Photo: San Francisco neighbourhood records in Who's On First)_
 
 
@@ -62,6 +63,7 @@ To actually gather these records, a script and meta file (easily cloned from our
 >`python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-county-latest.csv -o ~/Desktop/MoldovaCounties_all.geojson --slim --slim-template full -f 85633287`
 
 <img width="1382" alt="screen shot 2016-06-08 at 5 09 01 pm" src="https://cloud.githubusercontent.com/assets/18567700/15915150/b6463fea-2d9b-11e6-855c-f6736773b948.png">
+
 _(Photo: Assigning records' status in QGIS)_
 
 
@@ -76,6 +78,7 @@ We didn’t choose the Planning Department shapes as those were too coarse and u
 As linked above, the City and County of San Francisco hosts official [neighbourhood geometries](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) though the [Open Data website](https://data.sfgov.org/data). Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source] for `sfgov` in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources). This dataset was then downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
 
 <img width="664" alt="screen shot 2016-06-01 at 1 35 29 pm" src="https://cloud.githubusercontent.com/assets/18567700/15725064/e28a188a-27fe-11e6-8d0d-12c49c007f89.png">
+
 _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
 
@@ -290,6 +293,7 @@ Three current neighbourhood records were "promoted" to macrohood records. These 
 A similar case was made for the Mission District, but because "The Mission" is a valid neighbourhood in addition to a macrohood, the existing record stayed in the Who's On First repository as a neighbourhood and a new record was created for the Mission District macrohood. These four records (below) were imported as new macrohoods.
 
 <img width="740" alt="macrohoods" src="https://cloud.githubusercontent.com/assets/18567700/15914917/bf30ac3c-2d99-11e6-9b2f-8815281fa554.png">
+
 _(Photo: SF OpenData neighbourhood data and new macrohoods projected in QGIS)_
 
 These macroregion records were created by combining geometries from the SF Open Data neighbourhoods. To combine geometries, the Dissolve tool in QGIS was used. The new Sunset District macrohood record, for example, was created by selecting neighbourhood records that fall completely within the area we're designating as the Sunset District macrohood. In this case, those neighbourhoods were  Outer Sunset, Parkside, Golden Gate Heights, and Inner Sunset. Then, the Dissolve tool was used to export the merged geometry of these four neighbourhood geometries by clicking the "Vector" dropdown menu and selecting `Geoprocessing Tools` > `Dissolve`.
@@ -304,6 +308,7 @@ These four macrohood records will parent the new and updated neighbourhood recor
 ###Microhoods
 
 <img width="740" alt="microhoods" src="https://cloud.githubusercontent.com/assets/18567700/15914918/bf343bf4-2d99-11e6-9487-4f7d9b6494f0.png">
+
 _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
 
 All microhood records that were created were originally neighbourhood records in the Who's On First repository. In each case, the neighbourhood record did not match names with the imported SF Open Data geometries and, therefore, would be demoted to a new microhood record (minus the three neighbourhood records that were promoted to macrohood). 
@@ -325,7 +330,6 @@ Fortunately, the geometry of San Francisco is accurate and needed no changes. Ho
 
 In addition to the updates above, a few one-off changes needed to be done, too. Two records needed to be deprecated and one record within Daly City with an incorrect parenting in San Francisco needed to have its hierarchy and parented_by fields updated to include Daly City and remove San Francisco.
 
-##Something something marin
 
 ##Conclusion
 
