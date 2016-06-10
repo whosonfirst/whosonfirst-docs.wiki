@@ -266,12 +266,13 @@ _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in 
 
 All microhood records that were created were originally neighbourhood records in the Who's On First repository. In each case, the neighbourhood record did not match names with the imported SF OpenData geometries and, therefore, would be demoted to a new microhood record (minus the three neighbourhood records that were promoted to macrohood). 
 
+We needed to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly. Lastly, since this `wof:placetype` change was a "Significant Event," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
+
 A .geojson file (with an ID field) was created for current neighbourhood records that were "demoted" to microhoods. This .geojson was imported and the following occurred:
 
 * All "contained by" records were found and the hierarchy was rebuilt (in order of placetype).
 * Simple supersedes and supersedes_by updates.
 * Reindexed the PIP server (PIP to PostGIS).
-
 
 ###San Francisco
 
