@@ -15,8 +15,6 @@ In the case of San Francisco, our neighbourhood data had some inconsistencies; n
 
 This blog post dives into the issues we resolved in San Francsico and describes our workflow in doing so. In the end, we hope you can follow along and edit neighbourhoods in your own town.
 
-
-
 ##The Issue(s)
 
 We recieved a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network ()and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. This is when a [new issue was filed](https://github.com/whosonfirst/whosonfirst-data/issues/316).
@@ -32,7 +30,6 @@ Drawing neighbourhood shapes is a tricky business. Strangers generally agree on 
 * **Third step?** _Compare records and set a plan for updating._
 
 * **Fourth step?** _Update records._
-
 
 ##First Step: Gathering the WOF Inventory
 
@@ -62,7 +59,6 @@ The trailing number `85922583` at the end of this script is the Who's On First I
 
 Voila! We have a .geojson of Who's On First neighbourhood records in San Francisco.
 
-
 ##Second Step: New Source - SF OpenData
 
 Because Who’s On First is liberally licensed open data, we must be be selective about adding new data. We either need to find a new source that is open data with a CC-BY or CC-0 license that allows commercial and derivative works or create new shapes based on local knowledge and by cross-referencing multiple sources. Ideally, this new source should be an improvement over what Who’s On First already knows about the place!
@@ -85,6 +81,7 @@ Ideally, these fields would join for each feature involved, but that was not the
 
 <img width="100" alt="screen shot 2016-06-07 at 3 12 23 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876428/3f3a2972-2cc2-11e6-997b-20f44088dada.png">
 <img width="100" alt="screen shot 2016-06-07 at 3 12 42 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876429/3f5872ba-2cc2-11e6-9086-ae62efa2cfa4.png">
+
 _(Photo: Comparison of WOF and SF OpenData name attributes)_
 
 After the two datasets were joined (below)to each other based on their respective names, the existing `wof:id` fields in the Who's On First records were assigned to the new SF OpenData geometries. After comparing, *96* of *117* new SF OpenData records were assigned a `wof:id`. Next, we need to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new WOF records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly.
@@ -94,7 +91,6 @@ After the two datasets were joined (below)to each other based on their respectiv
 _(Photo: Attributes table after joining datasets)_
 
 The neighbourhood names from the Who's On First repository are shown on the left (above), while the neighbourhood names from the City of San Francisco are shown on the right (above). Examples of neighbourhoods that Who's On First did not have at the time of import are `Bret Harte` and `Candlestick Point SRA`. These neighbourhoods may not be widely recognized which could explain why they were not in our Who's On First repository.
-
 
 ##3: Reconciliation
 
@@ -150,14 +146,13 @@ _(Photo: Advanced Digitizing Toolbar in QGIS)_
 
 ###Neighbourhoods
 
-
 <img width="740" alt="neighbourhoods" src="https://cloud.githubusercontent.com/assets/18567700/15914919/bf4b2e5e-2d99-11e6-93d3-15979b086b23.png">
 
 _(Photo: SF OpenData updated and new neighbourhood data projected in QGIS)_
 
 List of Neighbourhoods
 
-SF | Neighbourhoods 
+ |  
 --- | --- 
 `Alamo Square` | `Anza Vista`
 `Apparel City`|`Aquatic Park / Ft. Mason`
