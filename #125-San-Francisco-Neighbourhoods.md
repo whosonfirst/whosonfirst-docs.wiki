@@ -152,7 +152,7 @@ _(Photo: SF OpenData updated and new neighbourhood data projected in QGIS)_
 
 List of Neighbourhoods
 
- |  
+. | .
 --- | --- 
 `Alamo Square` | `Anza Vista`
 `Apparel City`|`Aquatic Park / Ft. Mason`
