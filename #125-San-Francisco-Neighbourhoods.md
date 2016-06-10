@@ -17,18 +17,15 @@ This blog post dives into the issues we resolved in San Francsico and describes 
 
 ##The Issue(s)
 
-We recieved a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network ()and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. This is when a [new issue was filed](https://github.com/whosonfirst/whosonfirst-data/issues/316).
+We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network ()and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. This is when a [new issue was filed](https://github.com/whosonfirst/whosonfirst-data/issues/316).
 
 Drawing neighbourhood shapes is a tricky business. Strangers generally agree on what a neighbourhood is named and it’s rough shape, but even good friends can argue vehemently about where one neighbourhood ends and another begins. Recognizing this, Who’s On First allows multiple alternate geometries for a place, but for practical reasons we need to set just one shape as the default geometry.
 
 **To clean up our neighbourhood geometries, we needed to take four steps:**
 
 * **First step?** _Review all neighbourhood records in the Who's On First repository for San Francisco._
-
 * **Second step?** _Download neighbourhood geometries from the City of San Francisco._
-
 * **Third step?** _Compare records and set a plan for updating._
-
 * **Fourth step?** _Update records._
 
 ##First Step: Gathering the WOF Inventory
@@ -118,9 +115,9 @@ Remember - not all of the existing neighbourhood records matched to an SF OpenDa
 
 Well, there are three options for these 65 leftover records:
 
-* Deprecate the record, as it was never a valid neighbourhood to begin with.
-* Reclassify the record as a microhood and give it a `parented_by` value for the neighbourhood it falls within.
-* Upgrade the neighbourhood records to a macrohood (see: *Sunset, Richmond, Downtown*).
+* **Deprecate** the record, as it was never a valid neighbourhood to begin with.
+* **Reclassify** the record as a microhood and give it a `parented_by` value for the neighbourhood it falls within.
+* **Upgrade** the neighbourhood records to a macrohood (see: *Sunset, Richmond, Downtown*).
 
 Note: When we update Who's On First neighbourhoods to default to a new geometry, we also need to preserve the earlier Zetashapes geometry as an alt-geometry. An alt-geometry is a dedicated Who's On First record that only contains source information and a geometry - check out an example of an alt-geometry [here](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583-alt-mapzen.geojson).
 
@@ -150,9 +147,9 @@ _(Photo: Advanced Digitizing Toolbar in QGIS)_
 
 _(Photo: SF OpenData updated and new neighbourhood data projected in QGIS)_
 
-List of Neighbourhoods
+**List of Neighbourhoods from SF OpenData**
 
-. | .
+_ | _
 --- | --- 
 `Alamo Square` | `Anza Vista`
 `Apparel City`|`Aquatic Park / Ft. Mason`
