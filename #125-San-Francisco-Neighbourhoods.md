@@ -13,13 +13,13 @@ _Photo Credit: [Travis Wise, Flickr](https://www.flickr.com/photos/photographing
 
 In the case of San Francisco, our neighbourhood data had some inconsistencies; neighbourhoods that did not fall within the city boundary were associated to San Francisco, macrohoods and microhoods were classified as neighbourhoods, and boundaries were offset. 
 
-This blog post dives into the issues we resolved in San Francsico and describes our workflow in doing so. In the end, we hope you can follow along and edit neighbourhoods in your own town.
+This blog post dives into the issues we resolved in San Francisco and describes our workflow in doing so. In the end, we hope you can follow along and edit neighbourhoods in your own town.
 
 ##The Issue(s)
 
 We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network (and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. We then filed a [new issue](https://github.com/whosonfirst/whosonfirst-data/issues/316).
 
-Drawing neighbourhood shapes is a tricky business. Strangers generally agree on what a neighbourhood is named and it’s rough shape, but even good friends can argue vehemently about where one neighbourhood ends and another begins. Recognizing this, Who’s On First allows multiple alternate geometries for a place, but for practical reasons we need to set just one shape as the default geometry.
+Drawing neighbourhood shapes is a tricky business. Strangers generally agree on what a neighbourhood is named and its rough shape, but even good friends can argue vehemently about where one neighbourhood ends and another begins. Recognizing this, Who’s On First allows multiple alternate geometries for a place, but for practical reasons we need to set just one shape as the default geometry.
 
 **To clean up our neighbourhood geometries, we needed to take four steps:**
 
@@ -58,11 +58,11 @@ Voilà! We have a .geojson of Who's On First neighbourhood records in San Franci
 
 ##Second Step: SF OpenData
 
-Because Who’s On First is liberally licensed open data, we must be be selective about adding new data. We either need to find a new source that is open data with a CC-BY or CC-0 license that allows commercial and derivative works or create new shapes based on local knowledge and by cross-referencing multiple sources. Ideally, this new source should be an improvement over what Who’s On First already knows about the place!
+Because Who’s On First is liberally licensed open data, we must be selective about adding new data. We either need to find a new source that is open data with a CC-BY or CC-0 license that allows commercial and derivative works or create new shapes based on local knowledge and by cross-referencing multiple sources. Ideally, this new source should be an improvement over what Who’s On First already knows about the place!
 
 The City of San Francisco hosts various neighbourhood-related shapefiles through the OpenData portal, so we had a few options in which neighbourhood dataset we would choose to import to Who's On First. 
 
-We did not choose the Planning Department shapes, as those were too coarse and used more for statistical groupings (there weren’t as many neighbourhoods as we had already, and their shapes were way too big, more like macrohoods). The Mayor’s Office shapes were built to match local expectations and there was a similar number of places to what was in Who’s On First, and their colloquial shapes matched up with what we thought they should like like as San Francisco locals.
+We did not choose the Planning Department shapes, as those were too coarse and used more for statistical groupings (there weren’t as many neighbourhoods as we had already, and their shapes were way too big, more like macrohoods). The Mayor’s Office shapes were built to match local expectations and there was a similar number of places to what was in Who’s On First, and their colloquial shapes matched up with what we thought they should like as San Francisco locals.
 
 San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) though the [OpenData website](https://data.sfgov.org/data). Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source] for `sfgov` in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources). This dataset was then downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
 
@@ -70,7 +70,7 @@ San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic
 
 _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
-How clean! Now that we have Who's On First data and data provided by the City of San Francisco, we can begin reconciling the two datasets and joining attributes. We joined the two datasets based on a common attribute; in this case the `wof:name` field from the Who's On First data was joined to the SF OpenData's `name` field. The join can be found by navigating to the properties of a geojson and clicking the "Join" tab (below).
+How clean! Now that we have Who's On First data and data provided by the City of San Francisco, we can begin reconciling the two datasets and joining attributes. We joined the two datasets based on a common attribute; in this case the `wof:name` field from the Who's On First data was joined to the SF OpenData's `name` field. The join can be found by navigating to the properties of a .geojson   layer and clicking the "Join" tab (below).
 
 <img width="1022" alt="screen shot 2016-06-10 at 9 30 52 am" src="https://cloud.githubusercontent.com/assets/18567700/15971497/2f37e270-2eee-11e6-9a1b-4284e7e17a72.png">
 
@@ -127,13 +127,13 @@ Now that the SF OpenData geometries have been adjusted and reflect the geometrie
 
 _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
 
-Also, note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City neighbourhood shape shifted slightly to include one block and remove another.
+Also, note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occasionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new Doelger City neighbourhood shape shifted slightly to include one block and remove another.
 
 <img width="740" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif">
 
-_(GIF: Neighbourhood geometries being cut to become new micro hood geometries)_
+_(GIF: Neighbourhood geometries being cut to become new microhood geometries)_
 
-This work was done using the Split Features tool in the Advanced Digitizing Toolbar in QGIS. This toolbar does not automatically appear in QGIS; to access the Advanced Editor Toolbar (below), we'll need to enable it under QGIS's View tab. Navigate to the View tab in QGIS and select `Toolbars` > `Advanced Digitiing Toolbar`. 
+This work was done using the Split Features tool in the Advanced Digitizing Toolbar in QGIS. This toolbar does not automatically appear in QGIS; to access the Advanced Editor Toolbar (below), we'll need to enable it under QGIS's View tab. Navigate to the View tab in QGIS and select `Toolbars` > `Advanced Digitizing Toolbar`. 
 
 <img width="740" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15945980/a257fb8c-2e49-11e6-911b-a3cbd671d7ec.png">
 
@@ -268,7 +268,7 @@ All microhood records that were created were originally neighbourhood records in
 
 We needed to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly. Lastly, since a change to the `wof:placetype` value qualifies as a "Significant Event," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
 
-A .geojson file (with an ID field) was created for current neighbourhood records that were "demoted" to microhoods. This .geojson was imported and the following occurred:
+A .geojson file (with `wof:id` attributes) was created for current neighbourhood records that were "demoted" to microhoods. This .geojson was imported and the following occurred:
 
 * All "contained by" records were found and the hierarchy was rebuilt (in order of placetype).
 * Simple supersedes and supersedes_by updates.
@@ -282,7 +282,7 @@ The Who's On First shape for San Francisco was great, however, [a new geometry o
 
 <img width="750" alt="screen shot 2016-06-10 at 10 04 44 am" src="https://cloud.githubusercontent.com/assets/18567700/15972352/e760dfd8-2ef2-11e6-8c48-b178987167db.png">
 
-This new geometry was created using the Dissolve tool in QGIS with an input of the new neighbourhood geometries from SF OpenData. This alt-geometry was more deatiled than the [current outline for San Francisco](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583.geojson) and is (debatably) the general outline that most consider the San Francisco locality.
+This new geometry was created using the Dissolve tool in QGIS with an input of the new neighbourhood geometries from SF OpenData. This alt-geometry was more detailed than the [current outline for San Francisco](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583.geojson) and is (debatably) the general outline that most consider the San Francisco locality.
 
 ##Outliers
 
