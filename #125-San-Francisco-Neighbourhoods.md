@@ -17,7 +17,7 @@ This blog post dives into the issues we resolved in San Francsico and describes 
 
 ##The Issue(s)
 
-We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network ()and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. This is when a [new issue was filed](https://github.com/whosonfirst/whosonfirst-data/issues/316).
+We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network (and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. We then filed a [new issue](https://github.com/whosonfirst/whosonfirst-data/issues/316).
 
 Drawing neighbourhood shapes is a tricky business. Strangers generally agree on what a neighbourhood is named and it’s rough shape, but even good friends can argue vehemently about where one neighbourhood ends and another begins. Recognizing this, Who’s On First allows multiple alternate geometries for a place, but for practical reasons we need to set just one shape as the default geometry.
 
@@ -46,42 +46,42 @@ From the Who's On First repository for San Francisco, a total of 156 records for
 
 _(Photo: San Francisco neighbourhood records in Who's On First)_
 
-You might notice the general shape of San Francisco present in the above image, but it's a bit tough to make out because many neighbourhood geometries extend into San Francisco Bay. Additionally, many of these Who's On First neighbourhood shapes cross into what most people would consider a different neighbourhood, and, in two cases, include areas in different counties. The good news? The majority of these neighbourhood records contain good information in their Who's On First attribute fields, but their shapes could be improved. This is where our neighbourhood boundaries from [SF OpenData](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) come into play.
+You might notice the general shape of San Francisco present in the above image, but it's a bit tough to make out because many neighbourhood geometries extend into San Francisco Bay. Additionally, many of these Who's On First neighbourhood shapes cross into what most people would consider a different neighbourhood, and, in two cases, include areas in different counties. The good news? The majority of these neighbourhood records contain usable information in their Who's On First attribute fields.
 
-To actually gather these records, a script and meta file (easily cloned from our [Who's On First Data repository](www.github.com/whosonfirst/whosonfirst-data) and [Who's On First Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils/tree/master/scripts)) were used. By entering the following string in the terminal from the Utils scripts folder, we are able to download a geojson file of all neighbourhood records in San Francisco:
+To gather our Who's On First records, a script and meta file (easily cloned from our [Who's On First Data repository](www.github.com/whosonfirst/whosonfirst-data) and [Who's On First Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils/tree/master/scripts)) were used. By entering the following string in the terminal from the `scripts` folder, we are able to download a .geojson file of all neighbourhood records in San Francisco:
  
 >python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-neighbourhood-latest.csv -o ~/Desktop/MoldovaCounties_all.geojson --slim --slim-template full -f 85922583
 
-The trailing number `85922583` at the end of this script is the Who's On First ID for [San Francisco](https://whosonfirst.mapzen.com/spelunker/id/85922583/#10/37.7850/-122.7278). When running this script, make sure to update that ID with whatever record you need neighbourhood geometries for.
+_Note: The trailing number `85922583` at the end of this script is the Who's On First ID for [San Francisco](https://whosonfirst.mapzen.com/spelunker/id/85922583/#10/37.7850/-122.7278). When running this script, make sure to update that ID with whatever record you need neighbourhood geometries for._
 
-Voila! We have a .geojson of Who's On First neighbourhood records in San Francisco.
+Voilà! We have a .geojson of Who's On First neighbourhood records in San Francisco.
 
-##Second Step: New Source - SF OpenData
+##Second Step: SF OpenData
 
 Because Who’s On First is liberally licensed open data, we must be be selective about adding new data. We either need to find a new source that is open data with a CC-BY or CC-0 license that allows commercial and derivative works or create new shapes based on local knowledge and by cross-referencing multiple sources. Ideally, this new source should be an improvement over what Who’s On First already knows about the place!
 
 The City of San Francisco hosts various neighbourhood-related shapefiles through the OpenData portal, so we had a few options in which neighbourhood dataset we would choose to import to Who's On First. 
 
-We didn’t choose the Planning Department shapes as those were too coarse and used more for statistical groupings (there weren’t as many neighbourhoods as we had already, and their shapes were way too big, more like macrohoods). The Mayor’s Office shapes were built to match local expectations and there was a similar number of places to what was in Who’s On First, and their colloquial shapes matched up with what we thought they should like like as San Francisco locals.
+We did not choose the Planning Department shapes, as those were too coarse and used more for statistical groupings (there weren’t as many neighbourhoods as we had already, and their shapes were way too big, more like macrohoods). The Mayor’s Office shapes were built to match local expectations and there was a similar number of places to what was in Who’s On First, and their colloquial shapes matched up with what we thought they should like like as San Francisco locals.
 
-As linked above, San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) though the [OpenData website](https://data.sfgov.org/data). Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source] for `sfgov` in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources). This dataset was then downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
+San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) though the [OpenData website](https://data.sfgov.org/data). Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source] for `sfgov` in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources). This dataset was then downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
 
 <img width="664" alt="screen shot 2016-06-01 at 1 35 29 pm" src="https://cloud.githubusercontent.com/assets/18567700/15725064/e28a188a-27fe-11e6-8d0d-12c49c007f89.png">
 
 _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
-How clean! Now that we have Who's On First data and data provided by the City of San Francisco, we can begin reconciling the two datasets and comparing attributes. The first step was to join the two datasets based on a common attribute; in this case the `wof:name` is joined to the city's `name` field. The join tool was used by navigating to the SF OpenData geojson's properties and clicking the "Join" option (below).
+How clean! Now that we have Who's On First data and data provided by the City of San Francisco, we can begin reconciling the two datasets and joining attributes. We joined the two datasets based on a common attribute; in this case the `wof:name` field from the Who's On First data was joined to the SF OpenData's `name` field. The join can be found by navigating to the properties of a geojson and clicking the "Join" tab (below).
 
 <img width="1022" alt="screen shot 2016-06-10 at 9 30 52 am" src="https://cloud.githubusercontent.com/assets/18567700/15971497/2f37e270-2eee-11e6-9a1b-4284e7e17a72.png">
 
-Ideally, these fields would join for each feature involved, but that was not the case - this join method worked for the most part, but because the spellings were not exactly identical between each of the attribute tables, this join was double-checked by hand. For example, QGIS's join tool did not map a value of `Haight Ashbury` to a value of `Haight-Ashbury` or a value of `Mission District` to a value of `Mission` because the spellings were not identical. 
+In an ideal world, all Who's on First records would join cleanly to SF OpenData records, but that was not the case. This join method worked for the most part, but because the spellings were not identical between each of the attribute tables, this join was double-checked by hand. For example, QGIS's join tool did not map a value of `Haight Ashbury` to a value of `Haight-Ashbury` or a value of `Mission District` to a value of `Mission`.
 
 <img width="100" alt="screen shot 2016-06-07 at 3 12 23 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876428/3f3a2972-2cc2-11e6-997b-20f44088dada.png">
 <img width="100" alt="screen shot 2016-06-07 at 3 12 42 pm" src="https://cloud.githubusercontent.com/assets/18567700/15876429/3f5872ba-2cc2-11e6-9086-ae62efa2cfa4.png">
 
 _(Photo: Comparison of WOF and SF OpenData name attributes)_
 
-After the two datasets were joined (below)to each other based on their respective names, the existing `wof:id` fields in the Who's On First records were assigned to the new SF OpenData geometries. After comparing, *96* of *117* new SF OpenData records were assigned a `wof:id`. Next, we need to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new WOF records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly.
+This method allowed QGIS to assign `wof:id` values to each SF OpenData record that joined to a Who's on First record. After comparing, *96* of *117* new SF OpenData records were assigned a `wof:id`. 
 
 <img width="331" alt="screen shot 2016-06-10 at 9 51 09 am" src="https://cloud.githubusercontent.com/assets/18567700/15972010/e779def4-2ef0-11e6-95bf-603519154639.png">
 
@@ -266,13 +266,12 @@ _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in 
 
 All microhood records that were created were originally neighbourhood records in the Who's On First repository. In each case, the neighbourhood record did not match names with the imported SF OpenData geometries and, therefore, would be demoted to a new microhood record (minus the three neighbourhood records that were promoted to macrohood). 
 
-Next, we need to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com) (described above). Lastly, since this `wof:placetype` change was a "Significant Event," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
-
 A .geojson file (with an ID field) was created for current neighbourhood records that were "demoted" to microhoods. This .geojson was imported and the following occurred:
 
 * All "contained by" records were found and the hierarchy was rebuilt (in order of placetype).
 * Simple supersedes and supersedes_by updates.
 * Reindexed the PIP server (PIP to PostGIS).
+
 
 ###San Francisco
 
