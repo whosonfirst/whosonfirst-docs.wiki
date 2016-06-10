@@ -4,6 +4,8 @@ Welcome to the whosonfirst-docs wiki!
 
 * ["Significant Changes" - that should prompt a supersede / supersedes event](https://github.com/whosonfirst/whosonfirst-docs/wiki/Significant-Events)
 
+* ["Brooklyn Integers" - What is it?](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-Brooklyn-Integers%3F)
+
 # Issue Log
 
 * [#162-Seattle-Neighbourhoods](https://github.com/whosonfirst/whosonfirst-docs/wiki/%23162-Seattle-Neighbourhoods)
