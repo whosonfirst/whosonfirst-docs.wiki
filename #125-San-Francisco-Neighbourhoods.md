@@ -87,15 +87,15 @@ This method allowed QGIS to assign `wof:id` values to each SF OpenData record th
 
 _(Photo: Attributes table after joining datasets)_
 
-The neighbourhood names from the Who's On First repository are shown on the left (above), while the neighbourhood names from the City of San Francisco are shown on the right (above). Examples of neighbourhoods that Who's On First did not have at the time of import are `Bret Harte` and `Candlestick Point SRA`. These neighbourhoods may not be widely recognized which could explain why they were not in our Who's On First repository.
+The neighbourhood names from the Who's On First repository are shown on the left (above), while the neighbourhood names from the City of San Francisco are shown on the right (above). Examples of neighbourhoods that Who's On First did not have at the time of import are `Bret Harte` and `Candlestick Point SRA`. These neighbourhoods may not be widely recognized by the public, which could explain why they were not in our Who's On First repository to begin with.
 
 ##3: Reconciliation
 
 ###Modifying SF OpenData
 
-Before importing the city-provided geometries it is important to ensure the new neighbourhood boundaries will work in Who’s On First. While we can easily import the new neighbourhood geometries raw from the source, we should "trust but verify" our data. 
+Before importing the city-provided geometries, it is important to ensure the new neighbourhood boundaries will work in Who’s On First. While we can easily import the new neighbourhood geometries raw from the source, we should "trust but verify" our data. 
 
-Edits were made in SoMa, specifically the Financial District South and Rincon Hill neighbourhoods. After discussion, the Financial District South neighbourhood was extended to 5th Street and extended slightly toward The Embarcadero. In turn, Rincon Hill was adjusted to align with Financial District South and touch Market Street.
+Edits were made in areas south of Market Street, specifically the Financial District South and Rincon Hill neighbourhoods. After discussion, the Financial District South neighbourhood was extended to 5th Street and extended slightly toward The Embarcadero. In turn, Rincon Hill was adjusted to align with Financial District South and touch Market Street.
 
 ###Modifying WOF Data (Cutting Neighbourhood Polygons to new SF OpenData)
 
@@ -119,15 +119,15 @@ Well, there are three options for these 65 leftover records:
 * **Reclassify** the record as a microhood and give it a `parented_by` value for the neighbourhood it falls within.
 * **Upgrade** the neighbourhood records to a macrohood (see: *Sunset, Richmond, Downtown*).
 
-Note: When we update Who's On First neighbourhoods to default to a new geometry, we also need to preserve the earlier Zetashapes geometry as an alt-geometry. An alt-geometry is a dedicated Who's On First record that only contains source information and a geometry - check out an example of an alt-geometry [here](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583-alt-mapzen.geojson).
+Note: When we update Who's On First neighbourhoods to default to a new geometry, we also need to preserve the earlier Zetashapes geometry as an alt-geometry. An alt-geometry is a dedicated Who's On First record that only contains source information and a geometry - check out an example of an alt-geometry [here](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583-alt-mapzen.geojson). Alt-geometries use the same `wof:id` as the record's main geometry, but append `-alt-"source"`, which in this case was `-alt-mapzen` because we made the new shape in-house.
 
-Now that the SF OpenData geometries have been adjusted and reflect the geometries that we want to import into the Who's On First Data repository, our leftover Who's On First neighbourhood records (new micro hoods) in San Francisco need to be adjusted to align with the SF OpenData geometries. This is important because microhoods should _generally_ not overlap neighbourhoods. As you can see below, the microhoods (filled color) were clipped in QGIS to align with new SF OpenData geometries (blue borders). 
+Now that the SF OpenData geometries have been adjusted and reflect the geometries that we want to import into the Who's On First Data repository, our leftover Who's On First neighbourhood records (new microhoods) in San Francisco need to be adjusted to align with the SF OpenData geometries. This is important because microhoods should _generally_ not overlap neighbourhoods. As you can see below, the microhoods (filled color) were clipped in QGIS to align with new SF OpenData geometries (blue borders). 
 
 <img width="750" alt="screen shot 2016-06-08 at 4 57 34 pm" src="https://cloud.githubusercontent.com/assets/18567700/15914947/124837aa-2d9a-11e6-95e7-52ccabbbceca.png">
 
 _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS)_
 
-Also, note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City shape shifted slightly to include one block and remove another.
+Also, note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occassionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. Notice the new  Doelger City neighbourhood shape shifted slightly to include one block and remove another.
 
 <img width="740" alt="screen shot 2016-06-09 at 1 32 06 pm" src="https://cloud.githubusercontent.com/assets/18567700/15946900/bd584f5a-2e4d-11e6-840c-5065dbc000a9.gif">
 
@@ -221,7 +221,7 @@ There were two outcomes with the new SF OpenData neighbourhood records. These ou
 
 A .geojson file (with an ID field) was created for neighbourhood records that have new geometries. This .geojson was imported and the following occurred:
 
-* Moved existing geometry to an alt-geometry.
+* Moved existing geometry to an alt-geometry record.
 * Add a new geometry to the existing 
 * All "contained by" records were found and the hierarchy was rebuilt (in order of placetype).
 * Reindexed the Point-In-Polygon (PIP) server (PIP to PostGIS).
@@ -241,7 +241,7 @@ A .geojson file (without an ID field) was created for new neighbourhood records 
 * All "contained by" records were found and the hierarchy was rebuilt (in order of placetype).
 * Reindexed the PIP server (PIP to PostGIS).
 
-While the hierarchy rebuilding and reindexing of the PIP server is an automated process we've developed at Mapzen, these steps can be replicated manually. Essentially, these steps will update parent IDs for venue records in San Francisco. Venues are assigned a parent ID based on what administrative boundary they fall within, and because we have altered many of our neighbourhood boundaries in San Francisco, the venues' parent IDs will need to be updated accordingly. If a city has a minor amount of venue records, this work can be completed by hand, but a city with a substantial amount of venue records, a workflow like the one we've used in San Francisco is likely the best option.
+While the hierarchy rebuilding and reindexing of the PIP server is an automated process we've developed at Mapzen, these steps can be replicated manually. Essentially, these steps will update parent IDs for venue records in San Francisco. Venues are assigned a parent ID based on what administrative boundary they fall within, and because we have altered many of our neighbourhood boundaries in San Francisco, the venues' parent IDs will need to be updated accordingly. If an area has few venue records, this work can be completed by hand, but a city with a substantial amount of venue records, an automated workflow (like the one we've used in San Francisco) is the best option.
 
 ###Macrohoods
 
@@ -266,7 +266,7 @@ _(Photo: SF OpenData neighbourhood data and updated WOF microhoods projected in 
 
 All microhood records that were created were originally neighbourhood records in the Who's On First repository. In each case, the neighbourhood record did not match names with the imported SF OpenData geometries and, therefore, would be demoted to a new microhood record (minus the three neighbourhood records that were promoted to macrohood). 
 
-We needed to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly. Lastly, since this `wof:placetype` change was a "Significant Event," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
+We needed to assign each new microhood record needed a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to gather new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly. Lastly, since a change to the `wof:placetype` value qualifies as a "Significant Event," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
 
 A .geojson file (with an ID field) was created for current neighbourhood records that were "demoted" to microhoods. This .geojson was imported and the following occurred:
 
@@ -289,10 +289,10 @@ This new geometry was created using the Dissolve tool in QGIS with an input of t
 In addition to the updates above, a few one-off changes needed to be done to fix issues we haven't already discussed. 
 
 * The Westlake neighbourhood in Daly City had an incorrect parenting of San Francisco. This record needed to have its `hierarchy` and `parented_by` fields updated to replace the ID for Daly City with the ID for San Francisco. This would qualify as a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
-* The Transmission neighbourhood in San Francisco need to be deprecated and given an `mz:is_funky` value of `1`, as it is not a neighbourhood of San Francisco. Alternatively, this record could have been "demoted" to a micro hood if it was deemed a valid micro hood.
+* The Transmission neighbourhood in San Francisco need to be deprecated and given an `mz:is_funky` value of `1`, as it is not a neighbourhood of San Francisco. Alternatively, this record could have been "demoted" to a microhood if it was deemed a valid microhood.
 * The Ft. Winfield Scott neighbourhood in Marin needed to be updated with a new geometry and correct parenting (similar to Westlake). This was also a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
 
-We also have to ensure that all microhood, neighbourhood, and macro hood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values. These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. These should default to zoom `15` (min) and `18` (max), and the min should range up to `13` for more important neighbourhood.
+We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values. These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. These should default to zoom `15` (min) and `18` (max), and the min should range up to `13` for more important neighbourhood.
 
 ##Conclusion
 
