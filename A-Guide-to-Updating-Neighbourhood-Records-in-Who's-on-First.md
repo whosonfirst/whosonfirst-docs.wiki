@@ -126,7 +126,6 @@ San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic
 
 _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
-
 Now that we have both datasets, let's compare (below).
 
 <img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/gif_compare">
@@ -144,11 +143,11 @@ In an ideal world, all Who's on First records would join cleanly to SF OpenData 
 Alternately, we could preform this join based on localtion, instead of an attribute field. QGIS has functionality to join by location ([some documentation here](http://www.qgistutorials.com/en/docs/performing_spatial_joins.html)), which would be helpful if our Who's on First geometries were geographically similar to our administrative data. However, because our geometries in San Francisco overlap substantially with the SF OpenData geometries, an attribute join is more likely to give us matching records between the two datasets. If you are unsure of which join is best for your locality, give them both a try.
 
 Who's On First | SF OpenData | Note 
----|---
+--- | ---
 Alamo Square | Alamo Square | _in both, great!_
 Anza Vista | Anza Vista | _in both, great!_
-Baja Noe | - | _no match, no alternate name spelling, WOF only_
-- | Bret Harte | _no WOF record, let's research._
+Baja Noe |  | _no match, no alternate name spelling, WOF only_
+ | Bret Harte | _no WOF record, let's research._
 Haight Ashbury | | _no name match, but does have alternate name: `Haight-Ashbury`_
 Cathedral Hill | Cathedral Hill | _in both, great!_
 
