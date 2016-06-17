@@ -21,7 +21,7 @@ If a WOF record is updated due to a **Significant Event**, a new record should b
 
 #####Existing/Old Record
 * Update the `superseded_by` field to include the new record's ID.
-* Add/update the `edtf_deprecated` with the date of the new record's creation (format: YYYY-MM-DD).
+* Add/update the `edtf_deprecated` with the date of the new record's creation (format: _YYYY-MM-DD_).
 
 #####New Record
 * Update the `supersedes` field to include the old record's ID.
