@@ -2,13 +2,7 @@ The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending 
 
 **Our Audience:** Those who care about neighbourhoods and have a few hours to a few days to spend diving into QGIS. 
 
-**Your Skills/Experience:** This tutorial was written for the intermediate to advanced GIS user in mind. While this tutorial tries to explain the editing process in detail, some information may not be immediately clear to a beginning user.
-
-**What are your options?**
-
-* Follow the instructions below and send us a [pull request](https://github.com/whosonfirst/whosonfirst-data/pulls) to discuss.
-* Still interested but confused about all this Github and WOF-isms? We can send you a "starter kit" that includes your requested neighbourhoods. Email us.
-* Notice just one neighbourhood that needs cleaning up? File a [Github issue](https://github.com/whosonfirst/whosonfirst-data/issues), or [email us](stephen.epps@mapzen.com). See something, say something.
+**Your Skills/Experience:** This tutorial was written with the intermediate to advanced GIS user in mind. While this tutorial tries to explain the editing process in detail, some information may not be immediately clear to a beginning user.
 
 **Why are neighbourhoods important to mapping?**
 
@@ -19,8 +13,8 @@ The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending 
 ![San Francisco, CA](https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/1.jpg)
 _Photo Credit: [Travis Wise, Flickr](https://www.flickr.com/photos/photographingtravis/15876578760/in/photolist-qbXBJy-wS7pFF-2XzRnL-HbtCbX-rbmAJj-7dPz43-9Py6me-hEkAuS-8gihrC-8BCzsr-uVZPsT-92LBPi-Ecaiho-HDBW9C-7dPw9s-exakrT-dNzgiu-aJaiTz-nK4F3y-FtbMW-bywi7N-hzeCpW-8HXuPC-jeVkWQ-uiA2S7-pzMxbL-bjH5AC-bsyv8U-keLDPc-gWDhS-xadSek-nQz7At-brj2fe-wuPTK4-4856y6-pdYCPT-wSCsAz-FtesM-7j84Hs-dqBe97-5RT97n-fzhNSx-4heGvv-fKii4T-nqgSDG-xpnL1d-dHcAn7-pQYC72-9wduZD-wuF3bm_)_
 
-It is important to understand where `placetypes` fall within the Who's On First hierarchy. Microhoods, neighbourhoods, and macrohoods are [placetypes](https://github.co
- m/whosonfirst/whosonfirst-placetypes) described as follows:
+It is important to understand where [placetypes](https://github.co
+ m/whosonfirst/whosonfirst-placetypes) fall within the Who's On First hierarchy. Microhoods, neighbourhoods, and macrohoods are described below:
 
 * **Microhoods:** A geographically localized sub-section of a neighbourhood.
 * **Neighbourhoods:** A centralized community within a larger city, town, or borough.
@@ -28,34 +22,40 @@ It is important to understand where `placetypes` fall within the Who's On First 
 
 This tutorial addresses the issues we found with San Francisco's neighbourhoods and describes our workflow we took in fixing them. In the end, we hope you can follow along and edit neighbourhoods for your own locality!
 
-Key terms: (** define**)
+**Key terms:**
 
-- **Significant Event** _Defined [here](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-a-Significant-Event%3F)._
-- **Concordance** _An agreement between two attributes, resulting in a successful join._
-- **Deprecating** _Keeping a Who's on First record's attributes and geometry in-tact, but removing it from search results and Mapzen services._
-- **Supersedes, Superseded_by** _Linking record A to record B and vice versa, usually after deprecating one record._
-- **Record** _A single .geojson file in the Who's On First repository._
-- **Geometry** _The shape of a Who's on First record._
-- **Attribute Table** _A table of cells in QGIS that are joined or related to geographic data._
-- **Metafiles** _Files generated programtically that are meant to be updated as the underlying Who's On First (WOF) is updated and used to perform targeted lookups against the entire WOF dataset._
-- **Point in Polygon (PIP)** _A system that asks whether a given point in the plane lies inside, outside, or on the boundary of a polygon._
-- **Hierarchy** _A top-dwn list of [placetypes](https://github.com/whosonfirst/whosonfirst-placetypes)._
-- **Who's on First (WOF) ** _A gazetteer of places._
-- **Zetashapes** _A source of crowdsourced US neighbourhood polygons derived from geotags on flickr photos: [zetashapes.com](https://www.zetashapes.com)_
-- **Quattroshapes** _A global polygon gazetteer: [quattroshapes.com](https://www.quattroshapes.com)_
-- **Open License** _A license that that allows for free distribution of data, usually called a CC-BY license_
-- **Brooklyn Integer** _An independently owned and operated integer-as-a-service provider. Creates  a unique 8-digit or 9-digit integer that we use as unique WOF IDs._
-- **Utils and Scripts** _Open source tools developed by Mapzen to gather data from GitHub and save locally._
-- **Repositories (repos)** _A digital directory or storage space where you can access your project, its files, and all the versions of its files that Git saves. (source)_
-- **Cloning** _GitHub speak for copying a repository to your local machine. Allows for a user to work remotely._
+- ** Significant Event ** _Defined [here](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-a-Significant-Event%3F)._
+- ** Concordance ** _An agreement between two attributes, resulting in a successful join._
+- ** Deprecating ** _Keeping a Who's on First record's attributes and geometry in-tact, but removing it from search results and Mapzen services._
+- ** Supersedes, Superseded_by ** _Linking record A to record B and vice versa, usually after deprecating one record._
+- ** Record ** _A single .geojson file in the Who's On First repository._
+- ** Geometry ** _The shape of a Who's on First record._
+- ** Attribute Table ** _A table of cells in QGIS that are joined or related to geographic data._
+- ** Metafiles ** _Files generated programtically that are meant to be updated as the underlying Who's On First (WOF) is updated and used to perform targeted lookups against the entire WOF dataset._
+- ** Point in Polygon (PIP) ** _A system that asks whether a given point in the plane lies inside, outside, or on the boundary of a polygon._
+- ** Hierarchy ** _A top-dwn list of [placetypes](https://github.com/whosonfirst/whosonfirst-placetypes)._
+- ** Who's on First (WOF) ** _A gazetteer of places._
+- ** Zetashapes ** _A source of crowdsourced US neighbourhood polygons derived from geotags on flickr photos: [zetashapes.com](https://www.zetashapes.com)_
+- ** Quattroshapes ** _A global polygon gazetteer: [quattroshapes.com](https://www.quattroshapes.com)_
+- ** Open License ** _A license that that allows for free distribution of data, usually called a CC-BY license_
+- ** Brooklyn Integer ** _An independently owned and operated integer-as-a-service provider. Creates  a unique 8-digit or 9-digit integer that we use as unique WOF IDs._
+- ** Utils and Scripts ** _Open source tools developed by Mapzen to gather data from GitHub and save locally._
+- ** Repositories (repos) ** _A digital directory or storage space where you can access your project, its files, and all the versions of its files that Git saves. (source)_
+- ** Cloning ** _GitHub speak for copying a repository to your local machine. Allows for a user to work remotely._
 
-Before we begin, it is important to understand where Who's On First neighbourhood records came from and how the geometries were generated.
+**What are your options when updating neighbourhoods?**
 
-While Who’s On First uses [Quattroshapes](www.quattroshapes.com) geometries for most neighbourhoods globally, many neighbourhoods in the United States, including San Francisco, source their default geometry from [Zetashapes](www.zetashapes.com). The Zetashapes project follows the same basic principles as Quattroshapes, but builds shapes up from Census 2010 features. We’ve seen problems with shapes extending in the water and far out into neighboring rural areas. This technique is responsible for the issues that we are correcting in San Francisco.
+* Follow the instructions below and send us a [pull request](https://github.com/whosonfirst/whosonfirst-data/pulls).
+* Still interested but confused about all this Github and WOF-isms? We can send you a "starter kit" that includes your requested neighbourhoods. [Email us](stephen.epps@mapzen.com).
+* Notice just one neighbourhood that needs cleaning up? File a [Github issue](https://github.com/whosonfirst/whosonfirst-data/issues), or [email us](stephen.epps@mapzen.com). See something, say something.
 
 ##The Issue(s)
 
 We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [Who's On First Data GitHub repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and sometimes extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in Who’s On First could also be improved to align better with the road network (and local expectations). After verifying the neighbourhood shape with online sources, we collected records for all of San Francisco's neighbourhoods to compare with the neighbourhood records in our Who's On First repository. We then filed a [new issue](https://github.com/whosonfirst/whosonfirst-data/issues/316).
+
+Before we begin, it is important to understand where Who's On First neighbourhood records came from and how the geometries were generated.
+
+While Who’s On First uses [Quattroshapes](www.quattroshapes.com) geometries for most neighbourhoods globally, many neighbourhoods in the United States, including San Francisco, source their default geometry from [Zetashapes](www.zetashapes.com). The Zetashapes project follows the same basic principles as Quattroshapes, but builds shapes up from Census 2010 features. We’ve seen problems with shapes extending in the water and far out into neighboring rural areas. This technique is responsible for the issues that we are correcting in San Francisco.
 
 Drawing neighbourhood shapes is a tricky business. Strangers generally agree on what a neighbourhood is named and its rough shape, but even good friends can argue vehemently about where one neighbourhood ends and another begins. Recognizing this, Who’s On First allows multiple alternate geometries for a place, but for practical reasons we need to set just one shape as the default geometry.
 
@@ -93,9 +93,13 @@ To better understand what we're requesting of our command, here is a breakdown o
 * **`--slim-template full`** Option parser.
 * **`-f 85922583`** ID of the locality you need neighbourhood records for.
 
-From the Who's On First repository for San Francisco, a total of **156** records for neighbourhoods were collected. QGIS was used to preview Who’s On First neighbourhood shapes using Zetashapes geometries (below).
+From the Who's On First repository for San Francisco, a total of **156** records for neighbourhoods were collected. QGIS was used to preview Who’s On First neighbourhood shapes (below). 
 
-<img width="600" alt="San Francisco neighbourhood records in Who's On First" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/wof_hoods.png">
+<img width="600" alt="San Francisco neighbourhood records in Who's On First" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/bay_overview1.png">
+
+_(Photo: San Francisco neighbourhood records in comparison to the San Francisco Bay Area)_
+
+<img width="600" alt="San Francisco neighbourhood records in Who's On First" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/wof_closeup.png">
 
 _(Photo: San Francisco neighbourhood records in Who's On First)_
 
@@ -126,6 +130,7 @@ San Francisco hosts [neighbourhood geometries](https://data.sfgov.org/Geographic
 
 _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
+
 Now that we have both datasets, let's compare (below).
 
 <img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/gif_compare">
@@ -143,15 +148,17 @@ In an ideal world, all Who's on First records would join cleanly to SF OpenData 
 Alternately, we could preform this join based on localtion, instead of an attribute field. QGIS has functionality to join by location ([some documentation here](http://www.qgistutorials.com/en/docs/performing_spatial_joins.html)), which would be helpful if our Who's on First geometries were geographically similar to our administrative data. However, because our geometries in San Francisco overlap substantially with the SF OpenData geometries, an attribute join is more likely to give us matching records between the two datasets. If you are unsure of which join is best for your locality, give them both a try.
 
 Who's On First | SF OpenData | Note 
---- | ---
+---|---
 Alamo Square | Alamo Square | _in both, great!_
 Anza Vista | Anza Vista | _in both, great!_
-Baja Noe |  | _no match, no alternate name spelling, WOF only_
- | Bret Harte | _no WOF record, let's research._
+Baja Noe | - | _no match, no alternate name spelling, WOF only_
+- | Bret Harte | _no WOF record, let's research._
 Haight Ashbury | | _no name match, but does have alternate name: `Haight-Ashbury`_
 Cathedral Hill | Cathedral Hill | _in both, great!_
 
 _(Photo: Comparison of WOF and SF OpenData name attributes)_
+
+_the wall street journal does a great job of having a chart in their articles. (like GDP... Great ->   Worse <-. call out in the caption, similar to what WSJ does.) the reason we put this here is that we did the lookup, some features WOF doesnt have, wikipedia doesnt have either... ???_
 
 This method assigned `wof:id` values to each SF OpenData record that joined to a Who's on First record. After comparing, *96* of *117* new SF OpenData records were assigned a `wof:id`. With the records that did not join based on the `name` field join, we will have to reconcile them manually. 
 
@@ -221,9 +228,9 @@ _(Photo: SF OpenData updated and new neighbourhood data projected in QGIS)_
 
 There were two outcomes with the new SF OpenData neighbourhood records. These outcomes were either:
 
-* A - The modified government provided record was joined to an existing Who's On First record and the geometry was updated.
+* **A** - The modified government provided record was joined to an existing Who's On First record and the geometry was updated.
 
-* B - The modified government provided record did not join to an existing record. A new ID and record for the neighbourhood feature was created.
+* **B** - The modified government provided record did not join to an existing record. A new ID and record for the neighbourhood feature was created.
 
 #####Updated Neighbourhoods
 
