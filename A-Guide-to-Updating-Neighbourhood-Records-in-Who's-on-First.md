@@ -24,24 +24,24 @@ This tutorial addresses the issues we found with San Francisco's neighbourhoods 
 
 **Key terms:**
 
-- ** Significant Event ** _Defined [here](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-a-Significant-Event%3F)._
-- ** Concordance ** _An agreement between two attributes, resulting in a successful join._
-- ** Deprecating ** _Keeping a Who's on First record's attributes and geometry in-tact, but removing it from search results and Mapzen services._
-- ** Supersedes, Superseded_by ** _Linking record A to record B and vice versa, usually after deprecating one record._
-- ** Record ** _A single .geojson file in the Who's On First repository._
-- ** Geometry ** _The shape of a Who's on First record._
-- ** Attribute Table ** _A table of cells in QGIS that are joined or related to geographic data._
-- ** Metafiles ** _Files generated programtically that are meant to be updated as the underlying Who's On First (WOF) is updated and used to perform targeted lookups against the entire WOF dataset._
-- ** Point in Polygon (PIP) ** _A system that asks whether a given point in the plane lies inside, outside, or on the boundary of a polygon._
-- ** Hierarchy ** _A top-dwn list of [placetypes](https://github.com/whosonfirst/whosonfirst-placetypes)._
-- ** Who's on First (WOF) ** _A gazetteer of places._
-- ** Zetashapes ** _A source of crowdsourced US neighbourhood polygons derived from geotags on flickr photos: [zetashapes.com](https://www.zetashapes.com)_
-- ** Quattroshapes ** _A global polygon gazetteer: [quattroshapes.com](https://www.quattroshapes.com)_
-- ** Open License ** _A license that that allows for free distribution of data, usually called a CC-BY license_
-- ** Brooklyn Integer ** _An independently owned and operated integer-as-a-service provider. Creates  a unique 8-digit or 9-digit integer that we use as unique WOF IDs._
-- ** Utils and Scripts ** _Open source tools developed by Mapzen to gather data from GitHub and save locally._
-- ** Repositories (repos) ** _A digital directory or storage space where you can access your project, its files, and all the versions of its files that Git saves. (source)_
-- ** Cloning ** _GitHub speak for copying a repository to your local machine. Allows for a user to work remotely._
+- **Significant Event** _Defined [here](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-a-Significant-Event%3F)._
+- **Concordance** _An agreement between two attributes, resulting in a successful join._
+- **Deprecating** _Keeping a Who's on First record's attributes and geometry in-tact, but removing it from search results and Mapzen services._
+- **Supersedes, Superseded_by** _Linking record A to record B and vice versa, usually after deprecating one record._
+- **Record** _A single .geojson file in the Who's On First repository._
+- **Geometry** _The shape of a Who's on First record._
+- **Attribute Table** _A table of cells in QGIS that are joined or related to geographic data._
+- **Metafiles** _Files generated programtically that are meant to be updated as the underlying Who's On First (WOF) is updated and used to perform targeted lookups against the entire WOF dataset._
+- **Point in Polygon (PIP)** _A system that asks whether a given point in the plane lies inside, outside, or on the boundary of a polygon._
+- **Hierarchy** _A top-dwn list of [placetypes](https://github.com/whosonfirst/whosonfirst-placetypes)._
+- **Who's on First (WOF)** _A gazetteer of places._
+- **Zetashapes** _A source of crowdsourced US neighbourhood polygons derived from geotags on flickr photos: [zetashapes.com](https://www.zetashapes.com)_
+- **Quattroshapes** _A global polygon gazetteer: [quattroshapes.com](https://www.quattroshapes.com)_
+- **Open License** _A license that that allows for free distribution of data, usually called a CC-BY license_
+- **Brooklyn Integer** _An independently owned and operated integer-as-a-service provider. Creates  a unique 8-digit or 9-digit integer that we use as unique WOF IDs._
+- **Utils and Scripts** _Open source tools developed by Mapzen to gather data from GitHub and save locally._
+- **Repositories (repos)** _A digital directory or storage space where you can access your project, its files, and all the versions of its files that Git saves. (source)_
+- **Cloning** _GitHub speak for copying a repository to your local machine. Allows for a user to work remotely._
 
 **What are your options when updating neighbourhoods?**
 
