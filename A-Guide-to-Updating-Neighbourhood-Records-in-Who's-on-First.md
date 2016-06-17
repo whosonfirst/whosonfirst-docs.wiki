@@ -148,17 +148,15 @@ In an ideal world, all Who's on First records would join cleanly to SF OpenData 
 Alternately, we could preform this join based on localtion, instead of an attribute field. QGIS has functionality to join by location ([some documentation here](http://www.qgistutorials.com/en/docs/performing_spatial_joins.html)), which would be helpful if our Who's on First geometries were geographically similar to our administrative data. However, because our geometries in San Francisco overlap substantially with the SF OpenData geometries, an attribute join is more likely to give us matching records between the two datasets. If you are unsure of which join is best for your locality, give them both a try.
 
 Who's On First | SF OpenData | Note 
----|---
+---|---|---
 Alamo Square | Alamo Square | _in both, great!_
 Anza Vista | Anza Vista | _in both, great!_
-Baja Noe | - | _no match, no alternate name spelling, WOF only_
-- | Bret Harte | _no WOF record, let's research._
+Baja Noe |  | _no match, no alternate name spelling, WOF only_
+ | Bret Harte | _no WOF record, let's research._
 Haight Ashbury | | _no name match, but does have alternate name: `Haight-Ashbury`_
 Cathedral Hill | Cathedral Hill | _in both, great!_
 
 _(Photo: Comparison of WOF and SF OpenData name attributes)_
-
-_the wall street journal does a great job of having a chart in their articles. (like GDP... Great ->   Worse <-. call out in the caption, similar to what WSJ does.) the reason we put this here is that we did the lookup, some features WOF doesnt have, wikipedia doesnt have either... ???_
 
 This method assigned `wof:id` values to each SF OpenData record that joined to a Who's on First record. After comparing, *96* of *117* new SF OpenData records were assigned a `wof:id`. With the records that did not join based on the `name` field join, we will have to reconcile them manually. 
 
@@ -241,7 +239,7 @@ _(Photo: SF OpenData updated neighbourhoods projected in QGIS)_
 A .geojson file (with an ID field) was created for neighbourhood records that have new geometries. This .geojson was imported and the following occurred (or will occur):
 
 * Moved existing geometry to an alt-geometry record.
-* Add a new geometry to the existing 
+* Add a new geometry to the existing.
 * All "contained by" records will be found and the hierarchy wwill be rebuilt (in order of placetype).
 * To automate this reverse geocoding, the Point-In-Polygon (PIP) server (PIP to PostGIS) will be reindexed.
 
@@ -312,9 +310,9 @@ This new geometry was created using the Dissolve tool in QGIS with an input of t
 While the above steps took care of the majority of our issues, there were a few remaining edits to be made in San Francisco:
 
 * The Westlake neighbourhood in Daly City had an incorrect parenting of San Francisco. This record needed to have its `hierarchy` and `parented_by` fields updated to replace the ID for Daly City with the ID for San Francisco. This would qualify as a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
-* 
+ 
 * The Transmission neighbourhood in San Francisco need to be deprecated and given an `mz:is_funky` value of `1`. Using local knowledge, it was determined that this neighbourhood would be better suited as a deprecated neighbourhood, rather than a new microhood.
-* 
+
 * The Who's On First record for the Ft. Winfield Scott neighbourhood in Marin County needed to be updated with a new geometry and correct parenting. This qualifies as a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
 
 We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values.  These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. Neighbourhood records should default to zoom `15` (min) and `18` (max), and the min should range up to `13` for more important neighbourhood.
