@@ -132,7 +132,7 @@ _(Photo: SF OpenData neighbourhood data projected in QGIS)_
 
 Now that we have both datasets, let's compare (below).
 
-<img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/gif_compare.gif">
+<img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/gis_closeup.gif">
 
 _(Photo: Comparison of SF OpenData neighbourhoods and WOF records, projected in QGIS)_
 
