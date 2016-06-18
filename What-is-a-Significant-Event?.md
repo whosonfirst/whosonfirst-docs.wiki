@@ -1,6 +1,6 @@
 ##What is a Significant Event?
 
-As the world is in a state of constant change, Who's on First (WOF) records are constantly changing. With most record changes, a simple field update and update to the`wof:lastmodified` field is sufficient. However, if a **Significant Event** has taken place, a bit more work needs to be completed. 
+As the world is in a state of constant change, Who's on First (WOF) records are constantly changing too. With most record changes, a simple property update and update to the`wof:lastmodified` property is sufficient. However, if a **Significant Event** takes place, additional work is needed. 
 
 You might be asking yourself... what exactly is a **Significant Event**?
 
@@ -12,7 +12,7 @@ You might be asking yourself... what exactly is a **Significant Event**?
 
 **Some things that are grey areas:**
 
-- Changing the `wof:parent_id`.
+- Changing the `wof:parent_id` (updating the hierarchy).
 - Disputed areas that are claimed by more than one parent id.
 - Geometry changes that are less than 50% (area or length).
 - Name changes that change the name, but not the spelling of the name.
@@ -20,10 +20,10 @@ You might be asking yourself... what exactly is a **Significant Event**?
 If a WOF record is updated due to a **Significant Event**, a new record should be made and the following updates should be made:
 
 #####Existing/Old Record
-* Update the `superseded_by` field to include the new record's ID.
-* Add/update the `edtf_deprecated` with the date of the new record's creation (format: _YYYY-MM-DD_).
+* Update the old record's `superseded_by` property to include the new record's wof:id.
+* Add/update old record's the `edtf_deprecated` property with the date of the new record's creation (format: _YYYY-MM-DD_).
 
 #####New Record
-* Update the `supersedes` field to include the old record's ID.
+* Update the new record's `supersedes` property to include the old record's wof:id.
 
 Questions? Drop us an [email](stephen.epps@mapzen.com).
