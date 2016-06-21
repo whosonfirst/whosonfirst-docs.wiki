@@ -1,3 +1,5 @@
+#Updating Who's on First Neighbourhood Records
+
 The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending to be the authority of truth, but rather a home for data from various sources and a project that we hope generates discussion. The Who's on First gazetteer houses data for many geographies, including counties (which parent cities), cities (which parent microhoods, neighbourhoods, and macrohoods). Neighbourhoods are the places where we live and work in cities; _the more neighbourhood data, the better._
 
 **Our Audience:** Those who care about neighbourhoods and have a few hours to a few days to spend diving into QGIS. 
@@ -67,9 +69,15 @@ Drawing neighbourhood shapes is a tricky business. Strangers generally agree on 
 * **Second step?** _Research other neighbourhood sources on the internet, or draw your own from scratch._
 * **Third step?** _Download authoritative neighbourhood geometries from a reliable, open license data source for your locality._
 * **Fourth step?** _Compare Who's On First records with authoritative neighbourhood geometries. Things to think about: Is the number of neighbourhood records similar? Are the shapes similar or better?_
-* **Fifth step?** _Update records, either though a clean import or creating a new hybrid using the best of both (and your local knowledge)._
+* **Fifth step?** _Update records, either though a clean import or creating a new hybrid using the best of both (and your local knowledge). (part 2)_
 
-##1: Gathering the WOF Inventory
+##1: Review Who's On First records for your locality
+
+In this section, you will:
+
+* Use the `git checkout` command in your terminal to **clone necessary repositories**
+* **Download** a .geojson file for all neighbourhoods in your locality
+* Add your .geojson file to a QGIS document for **review**
 
 If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" with a .geojson file that includes Who's on First neighbourhods records for your requested locality (please [email us](stephen.epps@mapzen.com)). However, if you do want to build from source...
 
@@ -115,28 +123,33 @@ You might notice the general shape of San Francisco present in the above image, 
 
 We have detailed polygon shapes for most but not all neighbourhoods, but for a handful we only know the name and the approximate point representing the label centroid. We need to establish a concordance between all Who's on First records, points and polygons - please add polygons! 
 
-##2: Research Sources
+##2: Research other neighbourhood sources
 
-##3: SF OpenData
-
-In this section, you will :
+In this section, you will:
 
 - **Find** new data to import
 - **Verify** open license
-- **Download** data
-- **Open** your data in QGIS
-- **Begin comparison** with existing Who's on First records
-
 
 Because Who’s On First is liberally licensed open data, we must be selective about adding new data. We either need to find a new source that is open data with a CC-BY or CC-0 license that allows commercial and derivative works or create new shapes based on local knowledge and by cross-referencing multiple sources. Ideally, this new source should be an improvement over what Who’s On First already knows about the place!
 
-The City and County of San Francisco hosts various [neighbourhood-related shapefiles](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) through it's OpenData portal, so we had a few options in which neighbourhood dataset we would choose to import to Who's On First. 
+In our example, the City and County of San Francisco hosts various [neighbourhood-related shapefiles](https://data.sfgov.org/Geographic-Locations-and-Boundaries/SF-Find-Neighborhoods/pty2-tcw4) through it's OpenData portal, so we had a few options in which neighbourhood dataset we would choose to import to Who's On First. 
 
 Just because your locality hosts a neighbourhood dataset, does not mean the neighbourhood geometries are useable For example, planning departments often group neighbourhoods together for city planning purposes; you can start with these geometries, but they should be double-checked before import. For instance, if a shape is named _Name 1_, _Name 2_, and _Name 3_, it should probably be split into three polygons before import, one for each neighbourhood.
 
 We did not choose the Planning Department shapes, as those were too coarse and used more for statistical groupings (there weren’t as many neighbourhoods as we had already, and their shapes were way too big, more like macrohoods). The Mayor’s Office geometries were built to match local expectations and there was a similar number of places to what was in Who’s On First. Their colloquial shapes matched up with what we thought they should like as San Francisco locals.
 
-Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source](https://github.com/whosonfirst/whosonfirst-sources/blob/master/sources/sfgov.json), `sfgov`, in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources). This dataset was then downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
+Once we verified the data was provided through an [open license](https://data.sfgov.org/terms-of-use), we created a [new source](https://github.com/whosonfirst/whosonfirst-sources/blob/master/sources/sfgov.json), `sfgov`, in our [sources repository](https://github.com/whosonfirst/whosonfirst-sources/tree/master/sources).
+
+
+##3: Download authoritative neighbourhood geometries
+
+In this section, you will:
+
+- **Download** data
+- **Open** your data 
+- **Begin comparison** with existing Who's on First records
+
+Once the data source was added, the data was downloaded and placed into a new QGIS document to compare to the geometries of Who's On First records (below). 
 
 <img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/sf_opendata.png">
 
@@ -177,7 +190,7 @@ _Photo: SF OpenData attibute table after joining datasets._
 
 Examples of neighbourhoods that Who's On First did not have at the time of import are `Bret Harte` and `Candlestick Point SRA` (meaning these records will need a new WOF ID). Since these neighbourhoods were not in the Who's on First database, we should consider importing them as new neighbourhood records.
 
-##4: Reconciliation
+##4: Compare Who's On First records with authoritative neighbourhood geometries
 
 ###Modifying SF OpenData
 
@@ -185,7 +198,7 @@ Before importing the city-provided geometries, it is important to ensure the new
 
 The majority of geometries in the SF OpenData source were imported as-is, though two neighbourhood records were edited prior to import (Rincon Hill and Financial District South). Using our local knowledge and opinions, we adjusted these neighbourhood boundaries slightly. 
 
-###Modifying WOF Data (Cutting Neighbourhood Polygons to new SF OpenData)
+###Modifying WOF Data
 
 Once we've retrieved all existing WOF neighbourhood shapes in San Francisco, they were added to a QGIS document (below) and given a new numerical field titled "status". The status values were color-coded to display the following options for each of Who's On First neighbourhood records:
 
@@ -225,8 +238,4 @@ _Photo: Advanced Digitizing Toolbar in QGIS, with the Split Feature highlighted.
 
 Congratulations! You have just finished making new data for Who's on First! In the next part of this tutorial, we'll prepare the data for import. But first, a well-deserved break.
 
-continue link to new file...
-
-...new file
-
-[part two](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---A-Guide-to-Updating-Neighbourhood-Records-in-Who's-on-First-%28part-2%29)
+To finalize your work and prepare data for import, check out [part two](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---A-Guide-to-Updating-Neighbourhood-Records-in-Who's-on-First-%28part-2%29)!
