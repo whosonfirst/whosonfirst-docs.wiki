@@ -21,7 +21,7 @@ In this section, you will:
 
 <img width="600" alt="SF OpenData updated and new neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/all_hoods.png">
 
-_Photo: SF OpenData updated and new neighbourhood data projected in QGIS._
+_Photo: SF OpenData neighbourhoods projected in QGIS, purple representing new records and orange representing updated records._
 
 **List of Neighbourhoods from SF OpenData**
 
@@ -51,7 +51,7 @@ A .geojson file (with an ID field) was created for SF OpenData neighbourhood rec
 
 <img width="600" alt="SF OpenData updated and new neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/new_neighbourhoods_wlabel.png">
 
-_Photo: Neighbourhoods only in SF OpenData that should be added to WOF._
+_Photo: Neighbourhoods in SF OpenData that should be added to WOF._
 
 A .geojson file (without an ID field) was created for SF OpenData neighbourhood records that were identical during the research step as being "real" places but missing in WOF. This .geojson was imported into WOF and the following occurred:
 
@@ -95,7 +95,7 @@ Notice the new Doelger City neighbourhood shape shifted slightly to include one 
 
 <img width="600" alt="Advanced Digitizing Toolbar in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/12.png">
 
-_Photo: Advanced Digitizing Toolbar in QGIS, with the Split Feature highlighted._
+_Photo: Advanced Digitizing Toolbar in QGIS, with the Split Feature tool highlighted._
 
 We needed to assign each new microhood record a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records. Since we are creating new microhood records, we'll need to use Brooklyn Integers to get new `wof:id` values. The remaining *21* neighbourhood records were given a new `wof:id` and imported accordingly. Lastly, since a change to the `wof:placetype` value qualifies as a "[Significant Event](https://github.com/whosonfirst/whosonfirst-docs/wiki/What-is-a-Significant-Event%3F)," new microhood records need to supersede the original neighbourhood records and the original neighbourhood records needed to be superseded_by these new microhood records.
 
@@ -135,7 +135,7 @@ While the above steps took care of the majority of our issues, there were a few 
 
 We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values.  These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. Neighbourhood records should default to zoom `15` (min) and `18` (max). Optimally, modify the `min_zoom` up to zoom `13`. Default `min_zoom` for macrohoods is `13`, microhoods is `16`.
 
-##Conclusion`
+##Conclusion
 
 The workflow used to update neighbourhood boundaries in San Francisco can and will be replicated for other cities around the world. This was an exercise in data curation and data management that will undoubtedly be replicated in other cities around the world. Taking a look at cities like [New York City](https://whosonfirst.mapzen.com/spelunker/id/85977539/descendants/?&placetype=neighbourhood#9/40.6805/-74.0656), [Buenos Aires](https://whosonfirst.mapzen.com/spelunker/id/85668081/descendants/?&placetype=neighbourhood#11/-34.5939/-58.4518), [Helsinki](https://whosonfirst.mapzen.com/spelunker/id/101748417/descendants/?&placetype=neighbourhood#11/60.2107/24.9411), and [Cape Town](https://whosonfirst.mapzen.com/spelunker/id/101928027/descendants/?&placetype=neighbourhood#10/-34.0028/18.4627), for example, show that we still have work to do to improve our neighbourhood records. A few take-aways:
 
