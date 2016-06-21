@@ -35,7 +35,7 @@ There were two outcomes with the new SF OpenData neighbourhood records. These ou
 
 * **B** - The modified government provided record did not join to an existing record. A new ID and record for the neighbourhood feature was created. We need to add a new WOF record for this place.
 
-#####Updated Neighbourhoods
+####Updated Neighbourhoods
 
 <img width="600" alt="SF OpenData updated and new neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/updated_hoods.png">
 
@@ -50,7 +50,7 @@ For cases where neighbourhood names were not an exact match between SF OpenData 
   _"Haight-Ashbury"_    
   _],_
 
-#####New Neighbourhoods
+####New Neighbourhoods
 
 <img width="600" alt="SF OpenData updated and new neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/new_hoods.png">
 
@@ -106,7 +106,7 @@ _Photo: Comparison of San Francisco's WOF geometry and alt-geometry._
 
 This new geometry was created using the Dissolve tool in QGIS with an input of the new neighbourhood geometries from SF OpenData. This alt-geometry was more detailed than the [current outline for San Francisco](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583.geojson) and is (debatably) the general outline that most consider the San Francisco locality.
 
-##Outliers (Other fixes)
+###Outliers (Other fixes)
 
 While the above steps took care of the majority of our issues, there were a few remaining edits to be made in San Francisco:
 
