@@ -1,3 +1,5 @@
+[part one](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---A-Guide-to-Updating-Neighbourhood-Records-in-Who's-on-First-%28part-1%29_)
+
 ##5. Import Prep / Hierarchy
 
 In the first part of the tutorial we found good open data, modified it to work with Who's On First, and now it's time to prep our data for import into the project.
