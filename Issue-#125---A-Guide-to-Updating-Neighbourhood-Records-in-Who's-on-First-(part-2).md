@@ -12,7 +12,7 @@ In this section, you will:
 
 * Update and create new **neighbourhoods**
 * Create new **macrohoods**
-* Create new **micrhoods**
+* Create new **microhoods**
 * Update a **locality**
 * Take care of any **outliers**
 * File the **Pull Request**
@@ -78,7 +78,7 @@ These four macrohood records will parent the new and updated neighbourhood recor
 
 A .geojson file with three macrohoods (Sunset, Richmond, and Downtown) was created with IDs (the IDs correspond to current neighbourhood records that should be promoted to macrohood records) and a separate .geojson with the new Mission District macrohood was created. This .geojson was imported and the following occurred:
 
-* All "contained by" records will be found and the hierarchy wwill be rebuilt (in order of placetype).
+* All "contained by" records will be found and the hierarchy will be rebuilt (in order of placetype).
 * To automate this reverse geocoding, the Point-In-Polygon (PIP) server will be reindexed.
 
 ###Microhoods
@@ -133,7 +133,7 @@ While the above steps took care of the majority of our issues, there were a few 
 
 * The Who's On First record for the Ft. Winfield Scott neighbourhood in Marin County needed to be updated with a new geometry and correct parenting; it was also given a new name, `Fort Baker`. This qualifies as a significant event, so the record was deprecated and superseded to a new record for this neighbourhood.
 
-We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values.  These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. Neighbourhood records should default to zoom `15` (min) and `18` (max). Optimally, modify the `min_zoom` up to zoon `13`. Default `min_zoom` for macrohoods is `13`, microhoods is `16`.
+We also have to ensure that all microhood, neighbourhood, and macrohood records are given appropriate `mz:min_zoom` and `mz:max_zoom` values.  These values should be consistent across place types, as they are used to determine at what zoom level the name label will appear. Neighbourhood records should default to zoom `15` (min) and `18` (max). Optimally, modify the `min_zoom` up to zoom `13`. Default `min_zoom` for macrohoods is `13`, microhoods is `16`.
 
 ##Conclusion`
 
