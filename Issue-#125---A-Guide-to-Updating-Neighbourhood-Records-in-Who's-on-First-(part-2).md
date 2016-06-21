@@ -1,19 +1,23 @@
-[part one](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---A-Guide-to-Updating-Neighbourhood-Records-in-Who's-on-First-%28part-1%29_)
+_Before you jump into part two of editing Who's on First neighbourhood records, make sure to check out [part one](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---A-Guide-to-Updating-Neighbourhood-Records-in-Who's-on-First-%28part-1%29_)!_
 
-##5. Import Prep / Hierarchy
 
-In the first part of the tutorial we found good open data, modified it to work with Who's On First, and now it's time to prep our data for import into the project.
+#Updating Who's on First Neighbourhood Records (part 2)
 
-Even though these are all "neighbourhoods", WOF treats each a little differently, so here's the rundown.
+##5. Update Records
 
-* first neighbourhoods
-* microhoods
-* macrhoods
-* sf locality
-* & etc outliers
-* file the PR already
-* drink heavily
+In the first part of the tutorial we found open data, and modified it to work with Who's On First. Now for the fun part - preparing our data for import into the project.
 
+Who's on First treats each placetype slightly different, so we've broken this section down by placetype to detail what work needs to take place for each.
+
+In this section, you will:
+
+* Update and create new **neighbourhoods**
+* Create new **macrohoods**
+* Create new **micrhoods**
+* Update a **locality**
+* Take care of any **outliers**
+* File the **Pull Request**
+* Have a **drink**
 
 ###Neighbourhoods
 
