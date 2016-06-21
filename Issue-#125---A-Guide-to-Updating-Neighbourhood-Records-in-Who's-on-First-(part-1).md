@@ -1,4 +1,4 @@
-#Updating Who's on First NEighbourhood Records
+#Updating Who's on First Neighbourhood Records
 
 The [Who's On First](https://whosonfirst.mapzen.com/) project is not pretending to be the authority of truth, but rather a home for data from various sources and a project that we hope generates discussion. The Who's on First gazetteer houses data for many geographies, including counties (which parent cities), cities (which parent microhoods, neighbourhoods, and macrohoods). Neighbourhoods are the places where we live and work in cities; _the more neighbourhood data, the better._
 
