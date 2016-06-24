@@ -153,6 +153,6 @@ This was an exercise in data curation and data management that will undoubtedly 
 * When it comes to neighbourhood boundaries, there is no right answer, but we care about your opinion. Please share!
 * Neighbourhoods, macrohoods, and microhoods are ever-changing. Make the shapes better today!
 
- Please remember - some of this work is automated and some of this work is not. Please contact us via an [issue](https://github.com/whosonfirst/whosonfirst-data/issues/new) or an [email](stephen.epps@mapzen.com) to work through the best approach for your city.
+Please remember - some of this work is automated and some of this work is not. Please contact us via an [issue](https://github.com/whosonfirst/whosonfirst-data/issues/new) or an [email](stephen.epps@mapzen.com) to work through the best approach for your city.
 
 **Happy mapping!**
