@@ -14,10 +14,10 @@ In this section, you will:
 * Reclassify and create (upgrade) new **macrohoods**
 * Reclassify and create (upgrade) new **microhoods**
 * Update the **locality**
-* Take care of any **outliers**
+* Take care of any **deprecated** records and **outliers**
 * File the **Pull Request**
 
-###Neighbourhoods
+###Update and create neighbourhoods
 
 There were two outcomes with the new SF OpenData neighbourhood records. These outcomes were either:
 
@@ -69,13 +69,12 @@ A .geojson file was created for SF OpenData neighbourhood records that were iden
 * All "contained by" records will be found and the hierarchy will be rebuilt (in order of placetype).
 * To automate this reverse geocoding, the Point-In-Polygon (PIP) server will be reindexed. This will allow us to regenerate hierarchy values and assign new parent IDs for any record that falls within a new neightbourhood geometry.
 
-###Reclassify neighbourhoods as macrohoods
+### Reclassify and create (upgrade) new macrohoods
+
 
 Three current neighbourhood records were "promoted" to macrohood records. These neighbourhoods - Richmond District, Sunset District, and Downtown - were already in WOF, as neighbourhoods. We created new shapes by combining geometries from the SF OpenData neighbourhoods and updated names if necessary. 
 
 To combine geometries, the Dissolve tool in QGIS was used. The shape for the Sunset District macrohood record was created by selecting neighbourhood records that fall completely within the area we're designating as the Sunset District macrohood. In this case, those neighbourhoods were  Outer Sunset, Parkside, Golden Gate Heights, and Inner Sunset. With those features selected, the Dissolve tool was used to export the merged geometry of these four neighbourhood geometries by clicking the "Vector" dropdown menu and selecting `Geoprocessing Tools` > `Dissolve`.
-
-###Create new macrohoods
 
 A similar case was made for a Mission District macrohood, but because "The Mission" is a valid neighbourhood in addition to a "cluster" of neighbourhoods, the existing record stayed in the Who's On First repository as a neighbourhood and a new record was created for the Mission District macrohood. 
 
@@ -85,7 +84,7 @@ These four records (below) were imported as new macrohoods. These four macrohood
 
 _Image: SF OpenData neighbourhood-based data and new macrohoods projected in QGIS._
 
-###Microhoods
+###Reclassify and create (upgrade) new microhoods
 
 There were 51 leftover records. These records are generally smaller than sections of larger neighbourhoods and are more appropriate as the WOF microhood placetype.
 
@@ -93,7 +92,7 @@ Our leftover WOF neighbourhood records that did not join to an SF OpenData recor
 
 **Optional:** note that the new microhood shapes can be generalized slightly (shown below). The Zetashapes occasionally cut through neighbourhoods at odd angles, so adding a missing block or two into your new microhood geometry is acceptable. 
 
-<img width="600" alt="Neighbourhood geometries being cut to become new microhood geometries" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/11.gif">
+<img width="600" alt="Neighbourhood geometries being cut to become new microhood geometries" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/1.gif">
 
 _GIF: Neighbourhood geometries being cut to become new microhood geometries._
 
@@ -109,7 +108,7 @@ Since we are creating new microhood records, we'll need to use Brooklyn Integers
 
 _Image: SF OpenData neighbourhood data and updated WOF microhoods projected in QGIS._
 
-###San Francisco
+###Update the locality
 
 Now that we've fixed our neighbourhood shapes, what about the city shape? 
 
@@ -121,7 +120,8 @@ _Image: Comparison of San Francisco's new WOF geometry and its original geometry
 
 This new geometry was created using the Dissolve tool in QGIS with the nieghbourhood shapes from SF OpenData. This alt-geometry was more detailed than the [current outline for San Francisco](https://github.com/whosonfirst/whosonfirst-data/blob/master/data/859/225/83/85922583.geojson) and is debatably the general outline that most consider the San Francisco locality.
 
-###Outliers (Other fixes)
+###Take care of any deprecated records and outliers
+
 
 While the above steps took care of the majority of our issues, there were a few remaining edits to be made in San Francisco:
 
@@ -135,17 +135,18 @@ We also have to ensure that all microhood, neighbourhood, and macrohood records 
 
 ##Now that we have files... server magic!
 
-We could update each WOF record and it's dependents accordingly, but becuase San Francisco is a large locality with many placetype updates, we've developed tools to automate some of this work. The following tasks need to be completed for records that we've edited:
+We could update each WOF record and it's dependents accordingly, but because San Francisco is a large locality with many placetype updates, we've developed in-house tools to automate some of this work. The following tasks need to be completed for records that we've edited:
 
-* Updates to **supersedes** and **supersedes_by** fields.
-* All hierarchy values of "contained by" records need to be updated to include to most recent `wof:id`. To automate this reverse geocoding, the Point-In-Polygon (PIP) server will be reindexed.
+* Updates to the **supersedes** and **supersedes_by** fields.
+* All hierarchy values of "contained by" records need to be updated to include the new `wof:id`. To automate this reverse geocoding, we'll use the Point-In-Polygon (PIP) server which will rebuild a record's hierarchy.
 
 The Point-In-Polygon server is a tool that update parent IDs for descendent records. Records are assigned a parent ID based on what boundary they fall within, and, since we've updated many records in San Francisco, thousands of records will need their parent ID updated. This automated Point-In-Polygon server does an excellent job in automating this process compared to doing this work by hand.
 
 ##Conclusion
 
-The workflow used to update neighbourhood boundaries in San Francisco can and will be replicated for other cities around the world. This was an exercise in data curation and data management that will undoubtedly be replicated in other cities around the world. Taking a look at cities like [New York City](https://whosonfirst.mapzen.com/spelunker/id/85977539/descendants/?&placetype=neighbourhood#9/40.6805/-74.0656), [Buenos Aires](https://whosonfirst.mapzen.com/spelunker/id/85668081/descendants/?&placetype=neighbourhood#11/-34.5939/-58.4518), [Helsinki](https://whosonfirst.mapzen.com/spelunker/id/101748417/descendants/?&placetype=neighbourhood#11/60.2107/24.9411), and [Cape Town](https://whosonfirst.mapzen.com/spelunker/id/101928027/descendants/?&placetype=neighbourhood#10/-34.0028/18.4627), for example, show that we still have work to do to improve our neighbourhood records. A few take-aways:
+Now that you've completed all the necessary steps, file a [pull request in our whosonfirst-data repository](https://github.com/whosonfirst/whosonfirst-data/pulls)! We'll review the pull request and let you know if we have any questions.
 
+This was an exercise in data curation and data management that will undoubtedly be replicated in other cities around the world. Taking a look at cities like [New York City](https://whosonfirst.mapzen.com/spelunker/id/85977539/descendants/?&placetype=neighbourhood#9/40.6805/-74.0656), [Buenos Aires](https://whosonfirst.mapzen.com/spelunker/id/85668081/descendants/?&placetype=neighbourhood#11/-34.5939/-58.4518), [Helsinki](https://whosonfirst.mapzen.com/spelunker/id/101748417/descendants/?&placetype=neighbourhood#11/60.2107/24.9411), and [Cape Town](https://whosonfirst.mapzen.com/spelunker/id/101928027/descendants/?&placetype=neighbourhood#10/-34.0028/18.4627), for example, you'll notice that we still have work to do to improve our neighbourhood records. A few take-aways:
 
 * Anyone has the ability to contribute to neighbourhood updates for their locality.
 * There will always be an argument for and against a change to a neighbourhood boundary.
@@ -153,10 +154,5 @@ The workflow used to update neighbourhood boundaries in San Francisco can and wi
 * Neighbourhoods, macrohoods, and microhoods are ever-changing. Make the shapes better today!
 
  Please remember - some of this work is automated and some of this work is not. Please contact us via an [issue](https://github.com/whosonfirst/whosonfirst-data/issues/new) or an [email](stephen.epps@mapzen.com) to work through the best approach for your city.
-
-
-
-
-
 
 **Happy mapping!**
