@@ -11,8 +11,8 @@ Who's on First treats each placetype slightly different, so we've broken this se
 In this section, you will:
 
 * Update and create new **neighbourhoods**
-* Reclassify and create (upgrade) new **macrohoods**
-* Reclassify and create (upgrade) new **microhoods**
+* Reclassify (upgrade) and create new **macrohoods**
+* Reclassify (downgrade) and create new **microhoods**
 * Update the **locality**
 * Take care of any **deprecated** records and **outliers**
 * File the **Pull Request**
@@ -58,7 +58,7 @@ A .geojson file (with an ID field) was created for SF OpenData neighbourhood rec
 
 ####Create new WOF neighbourhood records
 
-We needed to assign each new neighbourhood record a new [Brooklyn Integer](www.brooklyninteger.com). The Brooklyn Integers tool was developed to produce unique eight and nine digit IDs to apply to new Who's On First records, which become the `wof:id` for each record. The neighbourhoods that need new Brooklyn Integer IDs are shown below, as displayed in QGIS.
+We needed to assign each new neighbourhood record a new [Brooklyn Integer](www.brooklyninteger.com), which become the `wof:id` for each record. The neighbourhoods that need new Brooklyn Integer IDs are shown below, as displayed in QGIS.
 
 <img width="600" alt="SF OpenData updated and new neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/new_neighbourhoods_wlabel.png">
 
@@ -69,7 +69,7 @@ A .geojson file was created for SF OpenData neighbourhood records that were iden
 * All "contained by" records will be found and the hierarchy will be rebuilt (in order of placetype).
 * To automate this reverse geocoding, the Point-In-Polygon (PIP) server will be reindexed. This will allow us to regenerate hierarchy values and assign new parent IDs for any record that falls within a new neightbourhood geometry.
 
-### Reclassify and create (upgrade) new macrohoods
+### Reclassify (upgrade) and create new macrohoods
 
 
 Three current neighbourhood records were "promoted" to macrohood records. These neighbourhoods - Richmond District, Sunset District, and Downtown - were already in WOF, as neighbourhoods. We created new shapes by combining geometries from the SF OpenData neighbourhoods and updated names if necessary. 
@@ -84,7 +84,7 @@ These four records (below) were imported as new macrohoods. These four macrohood
 
 _Image: SF OpenData neighbourhood-based data and new macrohoods projected in QGIS._
 
-###Reclassify and create (upgrade) new microhoods
+###Reclassify (downgrade) and create new microhoods
 
 There were 51 leftover records. These records are generally smaller than sections of larger neighbourhoods and are more appropriate as the WOF microhood placetype.
 
@@ -96,7 +96,7 @@ Our leftover WOF neighbourhood records that did not join to an SF OpenData recor
 
 _GIF: Neighbourhood geometries being cut to become new microhood geometries._
 
-Notice the new Doelger City neighbourhood shape shifted slightly to include one block and remove another. Shapes were modified using the Split Features tool in the Advanced Digitizing Toolbar in QGIS. This toolbar does not automatically appear in QGIS; to access the Advanced Editor Toolbar (below), we'll need to enable it under QGIS's View tab. Navigate to the View tab in QGIS and select `Toolbars` > `Advanced Digitizing Toolbar`. 
+Shapes were modified using the Split Features tool in the Advanced Digitizing Toolbar in QGIS. This toolbar does not automatically appear in QGIS; to access the Advanced Editor Toolbar (below), we'll need to enable it under QGIS's View tab. Navigate to the View tab in QGIS and select `Toolbars` > `Advanced Digitizing Toolbar`. 
 
 <img width="600" alt="Advanced Digitizing Toolbar in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/12.png">
 
