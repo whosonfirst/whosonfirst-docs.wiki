@@ -47,7 +47,7 @@ Drawing neighbourhood shapes is a tricky business. Strangers generally agree on 
 
 **To clean up our neighbourhood geometries, we needed to take five steps:**
 
-* **#1** _Review WOF records for your locality. Get a sense of where they could be improved and where they are acceptabl, focusing on names and shapes._
+* **#1** _Review WOF records for your locality. Get a sense of where they could be improved and where they are acceptable, focusing on names and shapes._
 * **#2** _Research other neighbourhood sources on the internet._
 * **#3** _Download authoritative neighbourhood geometries from a reliable, open license data source for your locality._
 * **#4** _Reconciling WOF records with authoritative neighbourhood geometries. Things to think about: Is the number of neighbourhood records similar? Are the shapes similar or better? Could you draw your own shapes?_
