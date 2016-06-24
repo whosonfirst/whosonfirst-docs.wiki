@@ -37,7 +37,7 @@ Check out [these key terms](https://github.com/whosonfirst/whosonfirst-docs/wiki
 
 ##The Issue
 
-We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [whosonfirst-data repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in WOF could also be improved to align better with the road network and local expectations. After researching neighbourhood shapes online, we downloaded neighbourhood shapes for San Francisco from SF OpenData, a city data website, to compare with the neighbourhood records in our WOF repository. We then filed a [new issue](https://github.com/whosonfirst/whosonfirst-data/issues/316) to handle all neighbourhood updates for San Francisco.
+We received a [report](https://github.com/whosonfirst/whosonfirst-data/issues/125) in the [whosonfirst-data repository](https://github.com/whosonfirst/whosonfirst-data) that the shape of San Francisco’s Golden Gate Park neighbourhood was both too small and extended into adjacent neighbourhoods. While researching online sources for a better shape, we noticed that most adjacent neighbourhood shapes in WOF could also be improved to align better with the road network and local expectations. After researching neighbourhood shapes online, we downloaded neighbourhood shapes for San Francisco from [SF OpenData](https://data.sfgov.org/), a city data website, to compare with the neighbourhood records in our WOF repository. We then filed a [new issue](https://github.com/whosonfirst/whosonfirst-data/issues/316) to handle all neighbourhood updates for San Francisco.
 
 Before we begin, it is important to understand where WOF neighbourhood records came from and how the geometries were generated.
 
@@ -139,9 +139,9 @@ _Image: Only the SF OpenData neighbourhood data projected in QGIS._
 
 Once the data source was added to our source repository, the data was downloaded and placed into a new QGIS document to compare to the geometries of WOF records (above). You can see the clean, non-overlapping geometries in the SF OpenData, unlike our existing WOF geometries (below).
 
-<img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/gis_closeup.gif">
+<img width="600" alt="SF OpenData neighbourhood data projected in QGIS" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/2.gif">
 
-_Image: A comparison of SF OpenData neighbourhoods and WOF records, projected in QGIS._
+_Image: A comparison of SF OpenData neighbourhoods (blue borders) and WOF records (multi-colored), projected in QGIS._
 
 Now that we have WOF data and data provided by the City of San Francisco, we can begin reconciling the two datasets. We will join the two datasets based on a common attribute; in this case the `wof:name` field from the WOF data was joined to the SF OpenData's `name` field. The join tool in QGIS can be found by navigating to the properties of the WOF .geojson layer and clicking the "Join" option (below).
 
