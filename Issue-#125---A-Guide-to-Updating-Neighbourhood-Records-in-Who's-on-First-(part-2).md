@@ -36,7 +36,7 @@ The SF OpenData source contained 117 neighbourhood records, four of which were c
 * `Laurel Heights / Jordan Park`
 * `Lincoln Park / Ft. Miley`
 
-As discussed in part 1, these neighbourhoods need to be split into separate parts. In this case, we removed one name from each record and created a microhood record with that name. 
+As discussed in part 1, these neighbourhoods need to be split into separate parts. In this case, we removed one name from each record and created a microhood record with that removed name. 
 
 **List of Neighbourhoods from SF OpenData**
 
