@@ -45,7 +45,7 @@ Having identified the correct Wikipedia page title for most of our entries we th
 ###Wikipedia languages 
 Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. See examples of different language aliases below for Yosemite Valley.
 
-<img width="230" alt="Wikipedia languages" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/languages.png">
+<img width="230" alt="Wikipedia languages" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/language.png">
 <p class='caption'>Wikipedia languages.</p>
 
 ###Wikipedia demographics and location data
