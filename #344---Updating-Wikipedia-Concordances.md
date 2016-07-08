@@ -102,7 +102,7 @@ Another important feature we were interested in getting from Wikipedia was diffe
 <p class='caption'>Wikipedia languages.</p>
 
 ###Wikipedia demographics and location data
-For the administrative places, it would be great if we could add more information on population, elevation from sea level and location coordinates. Since this data cannot be directly accessed from the MediaWiki API requests, we used the Wikidata query service through SPARQL API. By using SPARQL we were able to get population, elevation and location data for some administrative places in Wikipedia.
+For the administrative places, it would be great if we could add more information on population, elevation from sea level and location coordinates. Since this data cannot be directly accessed from the MediaWiki API requests, we used the Wikidata query service through [SPARQL API](https://query.wikidata.org/). By using SPARQL we were able to get population, elevation and location data for some administrative places in Wikipedia.
 
 The bottleneck of this process is that Wikipedia categories are not well defined so it is hard to search for all administrative places as they can be under many different categories. We searched for the most prominent ones like countries, regions, counties, cities, towns, villages, neighborhoods, airports and archaeological sites and then by using the Wikidata IDs joined them to our administrative places dataset. We were able to add population data to about 5,500 of our places, elevation to 10,000 and latitude and longitude to about 26,000. 
 
