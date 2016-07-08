@@ -8,7 +8,7 @@ authors: [okavvada]
 tags: [data, whosonfirst]
 ---
 
-![Wikipedia Concordances](https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
+![Wikipedia Concordances Main Image](https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
 _Photo Reference: 
 [Wikipedia](https://www.wikipedia.org/) [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
 
@@ -26,20 +26,23 @@ The first step is to understand the format of Wikipedia’s database. Wikipedia 
 
 A template URL for requesting the content of a Wikipedia page from the web service API would consist of the “endpoint” which is the home page of the MediaWiki API <code>https://en.wikipedia.org/w/api.php</code> followed by the specific arguments that define the request. The request consists of the action which implements a variety of interactions with the API with the most popular one being the “query” action used to get specific types of information. As a simple example to request the content of the San Francisco Wikipedia page would look like: <p><code>https://en.wikipedia.org/w/api.php?action=query&titles=San%20Francisco&prop=revisions&rvprop=content&format=json</code></p> The tricky part is to identify the type of action you need to perform and the properties of that action to get the data that you need. 
 To make multiple requests through python you can use the <code>requests</code> python package (see code snippet below):
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=revisions&rvprop=content&format=json" %(name))</code></p>
+<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=revisions&rvprop=content&format=json" %name)</code></p>
 <p><code>result_request=requests.get(request)</code></p>
 
-To make things a little more helpful or complicated (your choice), Wikipedia has a separate project called Wikidata that acts as a central storage space (secondary database) for all the structured data Wikipedia handles. We are introducing Wikidata as in this structured data format, each Wikipedia entry (you can think of this as a Wikipedia page) is assigned a unique identifiable number which is extremely helpful as it is provides a connection between all the different Wikipedia”s (country specific, and they are a lot… 282 of them!). For example, [Spain](https://en.wikipedia.org/wiki/Spain) would be the English Wikipedia page for Spain and [España](https://es.wikipedia.org/wiki/Espa%C3%B1a) would be the Spanish version of the same city. As a result, in order to find the specific city in the Wikipedia of your choice you would need to know the language initials of the Wikipedia page along with the title of the page in that language. 
+To make things a little more helpful or complicated (your choice), Wikipedia has a separate project called Wikidata that acts as a central storage space (secondary database) for all the structured data Wikipedia handles. We are introducing Wikidata as in this structured data format, each Wikipedia entry (you can think of this as a Wikipedia page) is assigned a unique identifiable number which is extremely helpful as it is provides a connection between all the different Wikipedia”s (country specific, and they are a lot… 282 of them!). For example, [Spain](https://en.wikipedia.org/wiki/Spain) would be the English Wikipedia page for Spain and [España](https://es.wikipedia.org/wiki/Espa%C3%B1a) would be the Spanish version of the same city. As a result, in order to find the specific city in the Wikipedia of your choice, you would need to know the language initials of the Wikipedia page along with the title of the page in that language. 
 
-To concentrate all the information from the different Wikipedia”s on a single entry Wikidata involves the ID number which for the Spain example would be http://www.wikidata.org/wiki/Q29 and would have entries for both of the articles mentioned above. As you can imagine, in the map making world where it involves information from many different countries and in many different languages having a uniquely identifiable number for each entry is highly valuable. So our first priority is to connect our Who’s on First (WOF) data to Wikipedia and get the Wikidata ID number so we can have a unique and exact relationship between our data and the corresponding Wikipedia entry. 
+To concentrate all the information from the different Wikipedia”s on a single entry Wikidata involves the ID number which for the Spain example would be [Wikidata Spain](http://www.wikidata.org/wiki/Q29) and would have entries for both of the articles mentioned above. As you can imagine, in the map making world, where it involves information from many different countries and in many different languages having a uniquely identifiable number for each entry is highly valuable. So our first priority is to connect our [Who’s on First](https://whosonfirst.mapzen.com/) (WOF) data to Wikipedia and get the Wikidata ID number so we can have a unique and exact relationship between our data and the corresponding Wikipedia entry. 
 
-MediaWiki offers another useful tool that we took advantage of and that is the Wikidata query service. This tool provides access to the Wikidata information through a SPARQL API which allows to formulate queries in a similar fashion to SQL. Using this service, we were able to request specific information, such as population data, for a group of administrative places all at once. The syntax required for this service can be a bit confusing and intimidating but MediaWiki offers some examples that can be used as a guide to formulate your own queries. 
+MediaWiki offers another useful tool that we took advantage of and that is the Wikidata query service. This tool provides access to the Wikidata information through a [SPARQL API](https://query.wikidata.org/) which allows to formulate queries in a similar fashion to SQL. Using this service, we were able to request specific information, such as population data, for a group of administrative places all at once. The syntax required for this service can be a bit confusing and intimidating but MediaWiki offers some examples that can be used as a guide to formulate your own queries. 
 
 
 ###Wikipedia Titles
 The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. Ultimately, we wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates.
 
-The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. 
+The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. A sample python request using the <code>requests</code> python package for the original `Wikipedia titles` is shown below:
+
+<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request)</code></p>
 
 This worked relatively well but as you can imagine for the cases that our field had the same or similar names, Wikipedia could not parse out which placetype we were looking for, as placetype is not part of the search engine, and as a result it returned Wikipedia page titles that were not the ones we were looking for. This required a cleanup process of the returned page titles to identify which ones were valid and which ones were not. For example, in the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each WOF `name`. 
 
@@ -53,7 +56,7 @@ The first step involved identifying and disregarding any returned Wikipedia titl
 <img width="520" alt="Wrong Wikipedia concordances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/lists_music.png">
 <p class='caption'>Wrong Wikipedia concordances.</p>
 
-Another easy fix was to try and find results that were not referring to the same placetype even though their names might match. Such examples would be entries that did not have the word “Airport” or “Facility” in both the input name as well as the returned Wikipedia page. On the other hand, if the words “District” of “Municipality” were include in the returned result, they were classified as correct as we were looking for administrative places. Wikipedia sometimes returned the disambiguation page as a page title result which was disregarded. 
+Another easy fix was to try and find results that were not referring to the same placetype even though their names might match. Such examples would be entries that did not have the word “Airport” or “Facility” in both the input name as well as the returned Wikipedia page. On the other hand, if the words “District” of “Municipality” were included in the returned result, they were classified as correct as we were looking for administrative places. Wikipedia sometimes returned the disambiguation page as a page title result which was disregarded. 
 
 <img width="500" alt="Wikipedia concordances referring to different placetypes" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/airport.png">
 <p class='caption'>Wikipedia concordances referring to different placetypes.</p>
@@ -76,15 +79,28 @@ The final stage was to manually classify the entries as correct or not by going 
 <p class='caption'>Subset of Wikipedia concordances after clean up.</p>
 
 ###Wikidata IDs
-Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. 
+Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the `Wikidata ID` is shown below:
 
-We also requested the word count of each webpage from the Wikipedia API. This will help generate a quantifiable metric for assessing the importance of each place and will be described in a future post. From this process we were able to find Wikidata IDs for A subset of our data with the corresponding Wikidata IDs is shown below.
+<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request)</code></p>
+
+We also requested the word count of each web page from the Wikipedia API. This will help generate a quantifiable metric for assessing the importance of each place and will be described in a future post. A sample python request using the <code>requests</code> python package for the `wordcount` is shown below:
+
+<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=wordcount&srlimit=1&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request)</code></p>
+
+A subset of our data with the corresponding Wikidata IDs is shown below.
 
 <img width="620" alt="Wikipedia concordances with Wikidata IDs" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/wd_ids.png">
 <p class='caption'>Wikipedia concordances with Wikidata IDs.</p>
 
 ###Wikipedia languages 
-Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. See examples of different language aliases below for Yosemite Valley.
+Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the `languages` is shown below:
+
+<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request)</code></p>
+
+ See an example of different language aliases below for Yosemite Valley.
 
 <img width="200" alt="Wikipedia languages" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/language.png">
 <p class='caption'>Wikipedia languages.</p>
