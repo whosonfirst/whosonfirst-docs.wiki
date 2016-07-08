@@ -26,8 +26,8 @@ The first step is to understand the format of Wikipedia’s database. Wikipedia 
 
 A template URL for requesting the content of a Wikipedia page from the web service API would consist of the “endpoint” which is the home page of the MediaWiki API <code>https://en.wikipedia.org/w/api.php</code> followed by the specific arguments that define the request. The request consists of the action which implements a variety of interactions with the API with the most popular one being the “query” action used to get specific types of information. As a simple example to request the content of the San Francisco Wikipedia page would look like: <p><code>https://en.wikipedia.org/w/api.php?action=query&titles=San%20Francisco&prop=revisions&rvprop=content&format=json</code></p> The tricky part is to identify the type of action you need to perform and the properties of that action to get the data that you need. 
 To make multiple requests through python you can use the <code>requests</code> python package (see code snippet below):
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=revisions&rvprop=content&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request)</code></p>
+<p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=revisions&rvprop=content&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request_API)</code></p>
 
 To make things a little more helpful or complicated (your choice), Wikipedia has a separate project called Wikidata that acts as a central storage space (secondary database) for all the structured data Wikipedia handles. We are introducing Wikidata as in this structured data format, each Wikipedia entry (you can think of this as a Wikipedia page) is assigned a unique identifiable number which is extremely helpful as it is provides a connection between all the different Wikipedia”s (country specific, and they are a lot… 282 of them!). For example, [Spain](https://en.wikipedia.org/wiki/Spain) would be the English Wikipedia page for Spain and [España](https://es.wikipedia.org/wiki/Espa%C3%B1a) would be the Spanish version of the same city. As a result, in order to find the specific city in the Wikipedia of your choice, you would need to know the language initials of the Wikipedia page along with the title of the page in that language. 
 
@@ -40,9 +40,8 @@ MediaWiki offers another useful tool that we took advantage of and that is the W
 The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. Ultimately, we wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates.
 
 The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. A sample python request using the <code>requests</code> python package for the original `Wikipedia titles` is shown below:
-
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request)</code></p>
+<p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request_API)</code></p>
 
 This worked relatively well but as you can imagine for the cases that our field had the same or similar names, Wikipedia could not parse out which placetype we were looking for, as placetype is not part of the search engine, and as a result it returned Wikipedia page titles that were not the ones we were looking for. This required a cleanup process of the returned page titles to identify which ones were valid and which ones were not. For example, in the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each WOF `name`. 
 
@@ -61,7 +60,7 @@ Another easy fix was to try and find results that were not referring to the same
 <img width="500" alt="Wikipedia concordances referring to different placetypes" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/airport.png">
 <p class='caption'>Wikipedia concordances referring to different placetypes.</p>
 
-For the remaining results, we calculated the Levenshtein distance (https://en.wikipedia.org/wiki/Levenshtein_distance) of the input name and the result name which is a metric for quantifying the difference between two string sequences. This value would be used as a metric for dissimilarities between the two names. To avoid misclassifying occurrences that involved some kind of hierarchical order for example (Scottsville vs. Scottsville, Kentucky), we calculated a separate the Levenshtein distance between the Wikipedia result and the name after joining it with its corresponding region or country. 
+For the remaining results, we calculated the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) of the input name and the result name which is a metric for quantifying the difference between two string sequences. This value would be used as a metric for dissimilarities between the two names. To avoid misclassifying occurrences that involved some kind of hierarchical order for example (Scottsville vs. Scottsville, Kentucky), we calculated a separate the Levenshtein distance between the Wikipedia result and the name after joining it with its corresponding region or country. 
 
 The Levenshtein distance metric would provide insight on which entries were probably correct, thus their names were as similar as possible. This did not only include entries that matched 100% with the Levenshtein distance metric but we were flexible enough to accept up to 30% dissimilarities (see “Tafaraoui Airport” example). Dissimilarities more that 80% of the strings were marked as not correct. Below you can identify some examples that were classified with the use of the Levenshtein distance.
 
@@ -80,14 +79,12 @@ The final stage was to manually classify the entries as correct or not by going 
 
 ###Wikidata IDs
 Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the `Wikidata ID` is shown below:
-
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request)</code></p>
+<p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request_API)</code></p>
 
 We also requested the word count of each web page from the Wikipedia API. This will help generate a quantifiable metric for assessing the importance of each place and will be described in a future post. A sample python request using the <code>requests</code> python package for the `wordcount` is shown below:
-
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=wordcount&srlimit=1&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request)</code></p>
+<p><code>request_API= ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=wordcount&srlimit=1&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request_API)</code></p>
 
 A subset of our data with the corresponding Wikidata IDs is shown below.
 
@@ -96,9 +93,8 @@ A subset of our data with the corresponding Wikidata IDs is shown below.
 
 ###Wikipedia languages 
 Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the `languages` is shown below:
-
-<p><code>request = ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request)</code></p>
+<p><code>request_API= ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)</code></p>
+<p><code>result_request=requests.get(request_API)</code></p>
 
  See an example of different language aliases below for Yosemite Valley.
 
@@ -106,7 +102,7 @@ Another important feature we were interested in getting from Wikipedia was diffe
 <p class='caption'>Wikipedia languages.</p>
 
 ###Wikipedia demographics and location data
-For the administrative places it would be great if we could add more information on population, elevation from sea level and location coordinates. Since this data cannot be directly accessed from the MediaWiki API requests, we used the Wikidata query service through SPARQL API. By using SPARQL we were able to get population, elevation and location data for some administrative places in Wikipedia.
+For the administrative places, it would be great if we could add more information on population, elevation from sea level and location coordinates. Since this data cannot be directly accessed from the MediaWiki API requests, we used the Wikidata query service through SPARQL API. By using SPARQL we were able to get population, elevation and location data for some administrative places in Wikipedia.
 
 The bottleneck of this process is that Wikipedia categories are not well defined so it is hard to search for all administrative places as they can be under many different categories. We searched for the most prominent ones like countries, regions, counties, cities, towns, villages, neighborhoods, airports and archaeological sites and then by using the Wikidata IDs joined them to our administrative places dataset. We were able to add population data to about 5,500 of our places, elevation to 10,000 and latitude and longitude to about 26,000. 
 
