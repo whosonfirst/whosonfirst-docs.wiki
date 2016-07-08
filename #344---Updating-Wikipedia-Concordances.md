@@ -39,7 +39,7 @@ MediaWiki offers another useful tool that we took advantage of and that is the W
 ###Wikipedia Titles
 The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. Ultimately, we wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates.
 
-The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. A sample python request using the <code>requests</code> python package for the original `Wikipedia titles` is shown below:
+The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. A sample python request using the <code>requests</code> python package for the original Wikipedia titles (`wk:page`) is shown below:
 <p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)</code></p>
 <p><code>result_request=requests.get(request_API)</code></p>
 
@@ -78,7 +78,7 @@ The final stage was to manually classify the entries as correct or not by going 
 <p class='caption'>Subset of Wikipedia concordances after clean up.</p>
 
 ###Wikidata IDs
-Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the `Wikidata ID` is shown below:
+Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the Wikidata IDs (`wd:id`) is shown below:
 <p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)</code></p>
 <p><code>result_request=requests.get(request_API)</code></p>
 
@@ -92,7 +92,7 @@ A subset of our data with the corresponding Wikidata IDs is shown below.
 <p class='caption'>Wikipedia concordances with Wikidata IDs.</p>
 
 ###Wikipedia languages 
-Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the `languages` is shown below:
+Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the languages is shown below:
 <p><code>request_API= ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)</code></p>
 <p><code>result_request=requests.get(request_API)</code></p>
 
