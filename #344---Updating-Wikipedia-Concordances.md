@@ -109,4 +109,6 @@ The bottleneck of this process is that Wikipedia categories are not well defined
 <img width="960" alt="Wikipedia concordances with population data" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/populations.png">
 <p class='caption'>Wikipedia concordances with population data.</p> 
 
+
+###We love our data! (but it can always be improved...)
 Wikipedia is a huge source of information and we are proud to have our gazetteer "holding hands" with it. It is still a work in progress and as new data is coming in we need to update our concordances to stay up to date. We wish to use this data for other types of analyses as well, such as a ranking method of feature importance to help mapping and search. We will keep you posted!
