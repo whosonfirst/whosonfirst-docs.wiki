@@ -18,7 +18,7 @@ A map is essentially a compilation of a variety of data; Having good quality dat
 
 Wikipedia is an internet encyclopedia which was collaboratively built by its users. It is currently a huge source of information as it involves more than 5,000,000 articles to date covering many subjects and disciplines. The benefit of Wikipedia is that it has come to be one of the most popular websites, constantly evolving and one of the largest general reference work. Making our data able to connect to the large pool of information Wikipedia has and “hold hands” with it is an added benefit to our maps.
 
-Our vision is to be able to make a unique connection between our [Who's on First](https://whosonfirst.mapzen.com/) (WOF) data and the corresponding Wikipedia page. [WOF](https://whosonfirst.mapzen.com/) is our own gazetteer of places, where all the data have a unique identifier number and a list of properties. By making this connection and essentially “holding hands” with Wikipedia we can provide our users with the large variety of information Wikipedia has to offer on the accessible platform of our maps.  
+Our vision is to be able to make a unique connection between our [Who's on First](https://whosonfirst.mapzen.com/) (WOF) data and the corresponding Wikipedia page. [Who's on First](https://whosonfirst.mapzen.com/) is our own gazetteer of places, where all the data have a unique identifier number and a list of properties. By making this connection and essentially “holding hands” with Wikipedia we can provide our users with the large variety of information Wikipedia has to offer on the accessible platform of our maps.  
  
  
 ###Wikipedia Structure
