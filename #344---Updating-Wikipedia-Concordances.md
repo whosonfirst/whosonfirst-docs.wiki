@@ -3,13 +3,13 @@ layout: page
 category: blog
 title: Concordances with Wikipedia data
 excerpt: Collecting and analyzing Wikipedia data to extract useful information.
-image: https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG
+image: (https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
 authors: [okavvada]
 tags: [data, whosonfirst]
 ---
 
 ![Wikipedia Concordances Main Image](https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
-_Photo Credit: 
+_Photo Reference: 
 [Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
 
 ### Concordances with Wikipedia data
