@@ -35,7 +35,7 @@ To concentrate all the information from the different Wikipedia's on a single Wh
 ###Wikipedia Titles
 The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. We wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates. The entire code structure can be found in this [Repository](https://github.com/mapzen-data/wikipedia-notebooks).
 
-The first step of making the concordance with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for a place name and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. 
+The first step of making the concordance with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for a place name and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the Who's on First name as the key input argument. 
 
 A sample python request using the <code>requests</code> python package for the original Wikipedia titles (`wk:page`) is shown below:
     request_API = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)
@@ -43,7 +43,7 @@ A sample python request using the <code>requests</code> python package for the o
 
 This worked relatively well but as you can imagine for the ambiguous cases, where multiple results could match, Wikipedia sometimes returned page titles that were not the ones we were looking for. We looked through the results and applied several cleanup steps to identify which ones were correct and which ones were not. 
 
-In the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each WOF `name`. 
+In the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each Who's on First `name`. 
 
 <img width="480" alt="Subset of original Wikipedia concordances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/original.png">
 <p class='caption'>Subset of original Wikipedia concordances.</p>
@@ -66,7 +66,7 @@ The Levenshtein distance metric provided insight on which entries were probably 
 
 <img width="960" alt="Wikipedia concordances and their Levenshtein distances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/leve.png">
 
-Each of the WOF entries has a placetype associated with it that describes its hierarchy. The semi-automatic classification involved checking for placetypes in the Who's on First data and the results from the Wikipedia page. The placetypes between Who's on First and Wikipedia should match else the Wikipedia title was considered as wrong. In some cases multiple Who's on First entries would share a name but have different placetypes associated with them (see example of China in the table below). For those cases the Wikipedia title was connected to the Who's on First entry with the higher ranking of a placetype in the hierarchy of places (for example, country > locality > neighborhood).
+Each of the Who's on First entries has a placetype associated with it that describes its hierarchy. The semi-automatic classification involved checking for placetypes in the Who's on First data and the results from the Wikipedia page. The placetypes between Who's on First and Wikipedia should match else the Wikipedia title was considered as wrong. In some cases multiple Who's on First entries would share a name but have different placetypes associated with them (see example of China in the table below). For those cases the Wikipedia title was connected to the Who's on First entry with the higher ranking of a placetype in the hierarchy of places (for example, country > locality > neighborhood).
 
 <img width="420" alt="Wikipedia concordances with placetype fixes" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/placetype.png">
 
