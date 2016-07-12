@@ -10,10 +10,10 @@ tags: [data, whosonfirst]
 
 ![Wikipedia Concordances Main Image](https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/Image.PNG)
 _Photo Illustration:
-[Mapzen](https://mapzen.com/)
+[Mapzen](https://mapzen.com/)_
 
 _Photo Credit: 
-[Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
+[Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)_
 
 We recently [tweeted](https://twitter.com/alloftheplaces/status/748202320677109760) that Who's on First was holding hands with Wikipedia entries. Today we will talk about who that work was completed.
 
