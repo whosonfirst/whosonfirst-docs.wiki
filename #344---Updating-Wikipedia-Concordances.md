@@ -15,13 +15,13 @@ _Photo Illustration:
 _Photo Credit: 
 [Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
 
-### Concordances with Wikipedia data
+We recently [tweeted](https://twitter.com/alloftheplaces/status/748202320677109760) that Who's on First was holding hands with 177,000 wikipedia entries. Today we will talk about who that work was completed.
+
+Our vision is to be able to make a unique connection between our [Who's on First](https://whosonfirst.mapzen.com/) data and the corresponding Wikipedia page. Who's on First is our own gazetteer of places, where all the data have a unique identifier number and a list of properties. We use Who's on First data for many Mapzen services as it can provide the **labelling**, **searching** and **browsing** capabilities.
 
 A map is essentially a compilation of a variety of data; Having good quality data on a map might seem obvious but it is a struggle to provide quality control and updates, especially when working with open data. 
 
-Wikipedia is an internet encyclopedia which was collaboratively built by its users. It is currently a huge source of information as it involves more than 5,000,000 articles to date covering many subjects and disciplines. The benefit of Wikipedia is that it has come to be one of the most popular websites, constantly evolving and one of the largest general reference work. Making our data able to connect to the large pool of information Wikipedia has and “hold hands” with it is an added benefit to our maps.
-
-Our vision is to be able to make a unique connection between our [Who's on First](https://whosonfirst.mapzen.com/) (WOF) data and the corresponding Wikipedia page. [Who's on First](https://whosonfirst.mapzen.com/) is our own gazetteer of places, where all the data have a unique identifier number and a list of properties. By making this connection and essentially “holding hands” with Wikipedia we can provide our users with the large variety of information Wikipedia has to offer on the accessible platform of our maps.  
+Wikipedia is an internet encyclopedia which was collaboratively built by its users. It is currently a huge source of information as it involves more than 5,000,000 articles to date covering many subjects and disciplines. The benefit of Wikipedia is that it has come to be one of the most popular websites, constantly evolving and one of the largest general reference work. Making our data able to connect to the large pool of information Wikipedia has and “hold hands” with it is an added benefit to our maps. 
  
  
 ###Wikipedia Structure
