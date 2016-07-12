@@ -3,12 +3,12 @@ layout: page
 category: blog
 title: Concordances with Wikipedia data
 excerpt: Collecting and analyzing Wikipedia data to extract useful information.
-image: https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG
+image: https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/Image.PNG
 authors: [okavvada]
 tags: [data, whosonfirst]
 ---
 
-![Wikipedia Concordances Main Image](https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
+![Wikipedia Concordances Main Image](https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/Image.PNG)
 _Photo Illustration:
 [Mapzen](https://mapzen.com/)
 
