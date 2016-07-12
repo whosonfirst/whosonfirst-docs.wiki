@@ -29,24 +29,28 @@ The first step is to understand the structure of Wikipedia’s database. Wikiped
 
 To make things a little more helpful (or complicated! (your choice)), Wikipedia has a separate project called [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) that acts as a central storage space (secondary database) for all the structured data Wikipedia handles. We are introducing Wikidata as in this structured data format, each Wikipedia entry (you can think of this as a Wikipedia page) is assigned a unique number which is extremely helpful as it provides a connection between all the different Wikipedia's (country specific, and they are a lot… 282 of them!). For example, [Spain](https://en.wikipedia.org/wiki/Spain) would be the English Wikipedia page for Spain and [España](https://es.wikipedia.org/wiki/Espa%C3%B1a) would be the Spanish version of the same city. As a result, in order to find the specific city in the Wikipedia of your choice, you would need to know the language initials of the Wikipedia page along with the title of the page in that language. 
 
-To concentrate all the information from the different Wikipedia's on a single Who's on First entry, the Wikidata ID number is required. This value would point to the Wikidata web page which for the Spain example would be [Spain](http://www.wikidata.org/wiki/Q29) and would have entries for both of the articles mentioned above. As you can imagine, in the map making world, where it involves information from many different countries and in many different languages having a uniquely identifiable number for each entry is highly valuable.
+To concentrate all the information from the different Wikipedia's on a single Who's on First entry, the `Wikidata ID` number is required. This value would point to the Wikidata web page which for the Spain example would be [Spain](http://www.wikidata.org/wiki/Q29) and would have entries for both of the articles mentioned above. As you can imagine, in the map making world, where it involves information from many different countries and in many different languages having a uniquely identifiable number for each entry is highly valuable.
 
 
 ###Wikipedia Titles
-The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. We wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates.
+The ultimate goal of this work was to find a way to connect our data with Wikipedia and extract useful information from Wikipedia for each of our entries. We wanted to get the original Wikipedia titles of our places (for example the borough that is called “Bronx” in our database is named “The Bronx” in Wikipedia or “Queenstown” locality is named “Queenstown, New Zealand” in Wikipedia etc), the Wikidata ID of each entry, the Wikipedia url and all the localized language translations of each place. In addition, we wanted to get population data for the administrative places, elevation from the sea level, area and latitude and longitude coordinates. The entire code structure can be found in this [Repository](https://github.com/mapzen-data/wikipedia-notebooks).
 
-The first step of making the connection with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for String characters and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. A sample python request using the <code>requests</code> python package for the original Wikipedia titles (`wk:page`) is shown below:
-<p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request_API)</code></p>
+The first step of making the concordance with Wikipedia data was to identify a connection point. Wikipedia allows you to search its database for a place name and returns the closest Wikipedia page title. We used this API query to identify the potential original Wikipedia page title for all the administrative places in our database using the WOF name as the key input argument. 
 
-This worked relatively well but as you can imagine for the cases that our field had the same or similar names, Wikipedia could not parse out which placetype we were looking for, as placetype is not part of the search engine, and as a result it returned Wikipedia page titles that were not the ones we were looking for. This required a cleanup process of the returned page titles to identify which ones were valid and which ones were not. For example, in the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each WOF `name`. 
+A sample python request using the <code>requests</code> python package for the original Wikipedia titles (`wk:page`) is shown below:
+    request_API = ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=title&srlimit=1&format=json" %name)
+    result_request=requests.get(request_API)
+
+This worked relatively well but as you can imagine for the ambiguous cases, where multiple results could match, Wikipedia sometimes returned page titles that were not the ones we were looking for. We looked through the results and applied several cleanup steps to identify which ones were correct and which ones were not. 
+
+In the table below you can see a selected subset of the results that we got from Wikipedia `wk:page` for each WOF `name`. 
 
 <img width="480" alt="Subset of original Wikipedia concordances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/original.png">
 <p class='caption'>Subset of original Wikipedia concordances.</p>
 
-Some of the presented results are correct, some are obviously wrong and some might or may not be correct. We had to figure out “tricks” in order to massively edit the returned data and select only the subset of the results that seemed correct so we would not input wrong Wikipedia concordances to our database. This involved a classification process of all entries to whether we thought of the result name matched the input name. 
+We used several approaches to sanity check the results and only keep the correct ones so we would not input wrong Wikipedia concordances to our Who's on First database. This involved a classification process of all entries to whether we thought of the result name matched the input name. The entire code for the data clean up can be found in the [IPython notebook](https://github.com/mapzen-data/wikipedia-notebooks/blob/master/Jupyter_notebooks_with_analysis/Find_original_wikipedia_title_and_wordcount.ipynb).
 
-The first step involved identifying and disregarding any returned Wikipedia titles that included a number in their name as they would not probably be results we were looking for. In addition to numbers, page titles that included the words list, timeline, birthday, political, environmental or music would probably point to aggregate Wikipedia pages that were not of interest to us.  This would help eliminate false Wikipedia concordances such as the ones listed below.
+The first approach involved identifying and discarding any Wikipedia titles that were included in a "blacklist". This "blacklist" consisted of page titles that included numbers or any of the words, timeline, birthday, political, environmental or music which would probably point to aggregate Wikipedia pages that were not of interest to us.  This would help eliminate false Wikipedia concordances such as the ones listed below.
 
 <img width="520" alt="Wrong Wikipedia concordances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/lists_music.png">
 <p class='caption'>Wrong Wikipedia concordances.</p>
@@ -56,46 +60,48 @@ Another easy fix was to try and find results that were not referring to the same
 <img width="500" alt="Wikipedia concordances referring to different placetypes" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/airport.png">
 <p class='caption'>Wikipedia concordances referring to different placetypes.</p>
 
-For the remaining results, we calculated the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) of the input name and the result name which is a metric for quantifying the difference between two string sequences. This value would be used as a metric for dissimilarities between the two names. To avoid misclassifying occurrences that involved some kind of hierarchical order for example (Scottsville vs. Scottsville, Kentucky), we calculated a separate the Levenshtein distance between the Wikipedia result and the name after joining it with its corresponding region or country. 
+For the remaining results, we calculated the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) of the input name and the result name which is a metric for quantifying the difference between two [strings](https://en.wikipedia.org/wiki/String_(computer_science)). This value would be used as a metric for dissimilarities between the two names. To avoid misclassifying occurrences that involved some kind of hierarchical order for example (Scottsville vs. Scottsville, Kentucky), we calculated a separate the Levenshtein distance between the Wikipedia result and the name after joining it with its corresponding region or country. 
 
-The Levenshtein distance metric would provide insight on which entries were probably correct, thus their names were as similar as possible. This did not only include entries that matched 100% with the Levenshtein distance metric but we were flexible enough to accept up to 30% dissimilarities (see “Tafaraoui Airport” example). Dissimilarities more that 80% of the strings were marked as not correct. Below you can identify some examples that were classified with the use of the Levenshtein distance.
+The Levenshtein distance metric provided insight on which entries were probably correct, thus their names were as similar as possible. We allowed entries that matched 100% with the Levenshtein distance metric but we were flexible enough to accept up to 30% dissimilarities (see “Tafaraoui Airport” example). Dissimilarities more that 80% of the strings were marked as not correct. Below you can identify some examples that were classified with the use of the Levenshtein distance.
 
 <img width="960" alt="Wikipedia concordances and their Levenshtein distances" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/leve.png">
-<p class='caption'>Wikipedia concordances and their Levenshtein distances.</p>
 
-The final mass classification involved checking for placetypes in the WOF data and the results from the Wikipedia page. Each of the WOF entries has a placetype associated with it that describes its hierarchy. If for each entry the result Wikipedia entry placetype did not match our WOF placetype we would disregard the result. For the results that Wikipedia did not have a placetype or did not have one that matched our data if the same Wikipedia page was pointing to more than one WOF entries we would connect the Wikipedia page to our entry with the higher ranking of a placetype in the hierarchy of places (see example of China in the table below).
+Each of the WOF entries has a placetype associated with it that describes its hierarchy. The semi-automatic classification involved checking for placetypes in the Who's on First data and the results from the Wikipedia page. The placetypes between Who's on First and Wikipedia should match else the Wikipedia title was considered as wrong. In some cases multiple Who's on First entries would share a name but have different placetypes associated with them (see example of China in the table below). For those cases the Wikipedia title was connected to the Who's on First entry with the higher ranking of a placetype in the hierarchy of places (for example, country > locality > neighborhood).
 
 <img width="420" alt="Wikipedia concordances with placetype fixes" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/placetype.png">
-<p class='caption'>Wikipedia concordances with placetype fixes.</p>
 
-The final stage was to manually classify the entries as correct or not by going through the ones not yet classified especially in the areas where we had personal knowledge. The Slavic and Greek languages were classified by hand as it was impossible to find a point of connection between the different alphabets. A snippet of our data and their final classification is shown in the table below. After cleaning up the data gathered from Wikipedia we ended up with about 155,000 of entries with Wikipedia titles classified as correct, 24,000 were uncertain and 81,000 were classified as wrong.
+The final technique was to manually classify the entries as correct or not by going through the ones not yet classified especially in the areas where we had personal knowledge. The Slavic and Greek languages were classified by hand as it was impossible to find a point of connection between the different alphabets. A snippet of our data and their final classification is shown in the table below. 
 
 <img width="580" alt="Subset of Wikipedia concordances after clean up" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/final.png">
-<p class='caption'>Subset of Wikipedia concordances after clean up.</p>
+
+After cleaning up the data gathered from Wikipedia we ended up with about 155,000 of entries with Wikipedia titles classified as correct, 24,000 were uncertain and 81,000 were classified as wrong.
 
 ###Wikidata IDs
-Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifiable value for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the Wikidata IDs (`wd:id`) is shown below:
-<p><code>request_API = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request_API)</code></p>
+Having identified the correct Wikipedia page title for most of our entries we then requested the Wikidata ID for each page in our dataset. This returned a unique identifier for each entry that had an original Wikipedia title. These values are extremely useful as they provide a point of connection between all the different Wikipedias in the 282 different languages where the data is stored in a structured way. A sample python request using the <code>requests</code> python package for the Wikidata IDs (`wd:id`) is shown below:
+
+    request_API = ("https://en.wikipedia.org/w/api.php?action=query&prop=pageprops&titles=%s&format=json" %name)
+    result_request=requests.get(request_API)
 
 We also requested the word count of each web page from the Wikipedia API. This will help generate a quantifiable metric for assessing the importance of each place and will be described in a future post. A sample python request using the <code>requests</code> python package for the `wordcount` is shown below:
-<p><code>request_API= ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=wordcount&srlimit=1&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request_API)</code></p>
 
-A subset of our data with the corresponding Wikidata IDs is shown below.
+    request_API= ("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%s&srprop=wordcount&srlimit=1&format=json" %name)
+    result_request=requests.get(request_API)
+
+A subset of our Who's on First data with the corresponding Wikidata IDs is shown below.
 
 <img width="620" alt="Wikipedia concordances with Wikidata IDs" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/wd_ids.png">
-<p class='caption'>Wikipedia concordances with Wikidata IDs.</p>
 
 ###Wikipedia languages 
-Another important feature we were interested in getting from Wikipedia was different language translations. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the languages is shown below:
-<p><code>request_API= ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)</code></p>
-<p><code>result_request=requests.get(request_API)</code></p>
+Another important feature we were interested in getting from Wikipedia was different names in many languages  for each WHo's on First place. Wikipedia has been designed in many different languages and also gives aliases to names for localized languages. This information would be valuable on a map and a search engine. Some entries would have many Wikipedia aliases which would mean that consecutive API calls had to be made to get all the aliases for each place as each return only gave us a certain number of aliases at a time. 
+
+The average number of language aliases that each place would have was 15 but some places could have up to 266. A sample python request using the <code>requests</code> python package for the languages is shown below:
+
+    request_API= ("https://en.wikipedia.org/w/api.php?action=query&titles=%s&prop=langlinks&format=json" %name)
+    result_request=requests.get(request_API)
 
  See an example of different language aliases below for Yosemite Valley.
 
 <img width="200" alt="Wikipedia languages" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/language.png">
-<p class='caption'>Wikipedia languages.</p>
 
 ###Wikipedia demographics and location data
 For the administrative places, it would be great if we could add more information on population, elevation from sea level and location coordinates. Since this data cannot be directly accessed from the MediaWiki API requests, we used the Wikidata query service through [SPARQL API](https://query.wikidata.org/). By using SPARQL we were able to get population, elevation and location data for some administrative places in Wikipedia.
@@ -103,8 +109,7 @@ For the administrative places, it would be great if we could add more informatio
 The bottleneck of this process is that Wikipedia categories are not well defined so it is hard to search for all administrative places as they can be under many different categories. We searched for the most prominent ones like countries, regions, counties, cities, towns, villages, neighborhoods, airports and archaeological sites and then by using the Wikidata IDs joined them to our administrative places dataset. We were able to add population data to about 5,500 of our places, elevation to 10,000 and latitude and longitude to about 26,000. 
 
 <img width="960" alt="Wikipedia concordances with population data" src="https://mapzen-assets.s3.amazonaws.com/images/Wikipedia-data-blog/populations.png">
-<p class='caption'>Wikipedia concordances with population data.</p> 
 
 
-###We love our data! (but it can always be improved...)
-Wikipedia is a huge source of information and we are proud to have our gazetteer "holding hands" with it. It is still a work in progress and as new data is coming in we need to update our concordances to stay up to date. We wish to use this data for other types of analyses as well, such as a ranking method of feature importance to help mapping and search. We will keep you posted!
+###We love our data! (but it can always be improved...) 
+Wikipedia is a huge source of information and we are proud to have our gazetteer "holding hands" with it. It is still a work in progress and as new data is coming in we need to update our concordances to stay up to date. You can get a glimse of the connection with Wikipedia by using our [Spelunker](https://mapzen.com/blog/spelunker-jumping-into-who-s-on-first/). Lists of all the WOF places with [concordances](https://whosonfirst.mapzen.com/spelunker/concordances/), with [Wikidata concordances](https://whosonfirst.mapzen.com/spelunker/concordances/wikidata/#6/48.953/26.622) and with [Wikipedia concordances](https://whosonfirst.mapzen.com/spelunker/concordances/wikipedia/#3/63.78/23.49). By using our Wikipedia connection we were able to add additional properties to our data such as preferred names, wikidata ID and links to the Wikipedia url. See [Italy](https://whosonfirst.mapzen.com/spelunker/id/85633253/#5/41.546/12.560) example, were all the local names are under the tab `names` and the Wikipedia concordances under `wof` - `concordances`. We wish to use this data for other types of analyses as well, such as a ranking method of feature importance to help mapping and search. We will keep you posted!
