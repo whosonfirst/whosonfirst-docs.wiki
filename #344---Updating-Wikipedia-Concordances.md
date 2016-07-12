@@ -11,6 +11,7 @@ tags: [data, whosonfirst]
 ![Wikipedia Concordances Main Image](https://s3.amazonaws.com/mapzen-assets/images/Wikipedia-data-blog/Wiki_WOF.PNG)
 _Photo Illustration:
 [Mapzen](https://mapzen.com/)
+
 _Photo Credit: 
 [Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
 
