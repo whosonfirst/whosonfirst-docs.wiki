@@ -15,7 +15,7 @@ _Photo Illustration:
 _Photo Credit: 
 [Wikipedia](https://www.wikipedia.org/), [Stay Connected](https://theinnovationenterprise.com/summits/global-sports-innovation-summit-boston/stay-connected)
 
-We recently [tweeted](https://twitter.com/alloftheplaces/status/748202320677109760) that Who's on First was holding hands with 177,000 wikipedia entries. Today we will talk about who that work was completed.
+We recently [tweeted](https://twitter.com/alloftheplaces/status/748202320677109760) that Who's on First was holding hands with Wikipedia entries. Today we will talk about who that work was completed.
 
 Our vision is to be able to make a unique connection between our [Who's on First](https://whosonfirst.mapzen.com/) data and the corresponding Wikipedia page. Who's on First is our own gazetteer of places, where all the data have a unique identifier number and a list of properties. We use Who's on First data for many Mapzen services as it can provide the **labelling**, **searching** and **browsing** capabilities.
 
@@ -25,7 +25,7 @@ A map is essentially a compilation of a variety of data; Having good quality dat
  
  
 ### Wikipedia Structure
-The first step is to understand the structure of Wikipedia’s database. Wikipedia has a web service API that provides access to its main wiki features, data and meta-data, namely the [MediaWiki API](https://www.mediawiki.org/wiki/API:Main_page). 
+The first step is to understand the structure of Wikipedia’s database. Wikipedia has a web service [API](http://readwrite.com/2013/09/19/api-defined/) that provides access to its main wiki features, data and meta-data, namely the [MediaWiki API](https://www.mediawiki.org/wiki/API:Main_page). An API is essentially a tool that allows applications to talk to each other in a structured way.
 
 To make things a little more helpful (or complicated! (your choice)), Wikipedia has a separate project called [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) that acts as a central storage space (secondary database) for all the structured data Wikipedia handles. We are introducing Wikidata as in this structured data format, each Wikipedia entry (you can think of this as a Wikipedia page) is assigned a unique number which is extremely helpful as it provides a connection between all the different Wikipedia's (country specific, and they are a lot… 282 of them!). For example, [Spain](https://en.wikipedia.org/wiki/Spain) would be the English Wikipedia page for Spain and [España](https://es.wikipedia.org/wiki/Espa%C3%B1a) would be the Spanish version of the same city. As a result, in order to find the specific city in the Wikipedia of your choice, you would need to know the language initials of the Wikipedia page along with the title of the page in that language. 
 
