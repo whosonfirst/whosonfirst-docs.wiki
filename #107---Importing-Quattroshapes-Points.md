@@ -4,9 +4,9 @@ This wiki is meant to act as a walk-through for joining Quattroshapes points to 
 
 **Prepping shapefiles**
 
-- Create a new “joinme” field on the polygon shapefile ('lower name' + 'placetype' + 'isocode' + 'mapshaper-generated* X' + 'mapshaper-generated Y'). This shapefile will need to be created using Mapshaper functions in the terminal, see below.
+- Create a new “joinme” field on the polygon shapefile _('lower name' + 'placetype' + 'isocode' + 'mapshaper-generated* X' + 'mapshaper-generated Y')_. This shapefile will need to be created using Mapshaper functions in the terminal, see below.
 - Create new shapefiles of Quattroshapes points for each `_placetype`
-- Create new “joinme” field on each Quattroshapes `_placetype` shapefile ('lower name' + placetype + isocode + centoid lat + centroid long)
+- Create new “joinme” field on each Quattroshapes `_placetype` shapefile _('lower name' + placetype + isocode + centoid lat + centroid long)_
 - Join Quattroshapes point file to polygon shapefile using "joinme" field
 
 **Joining and copying attribtues:**
@@ -19,12 +19,14 @@ This wiki is meant to act as a walk-through for joining Quattroshapes points to 
 
 **To the new shapefile:**
 
-- Add levenstein distance column
-- Add length(name) column
-- Add length(admin1) column
-- Add max(length field) column
-- Add levenstein column / max length field column
-- If new column is less than .35, keep. Go through the rest.
+- Add _levenstein distance_ column
+- Add _length(name)_ column
+- Add _length(admin1)_ column
+- Add _max(length field)_ column
+- Add _levenstein column / max length_ field column
+
+
+- If new column is less than .35, **keep**. Go through the rest.
 - With "kept" records, copy `qs_id` to new field.
 - Any record with `qs_id` will be imported.
 
