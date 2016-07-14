@@ -1,11 +1,16 @@
 This wiki is meant to act as a walk-through for joining Quattroshapes points to newly created ADMIN1, ADMIN2, and ADMIN3 geometries. A specific task that likely will not be useful or reproducable for another issue, but specific specific enough to warrant a unique wiki :)
 
-**Workflow:**
+***Workflow:***
 
-- Create a new “joinme” field on the polygon shapefile ('lower name' + placetype + isocode + mapshaper-generated* X + mapshaper-generated Y)
+**Prepping shapefiles**
+
+- Create a new “joinme” field on the polygon shapefile ('lower name' + 'placetype' + 'isocode' + 'mapshaper-generated* X' + 'mapshaper-generated Y'). This shapefile will need to be created using Mapshaper functions in the terminal, see below.
 - Create new shapefiles of Quattroshapes points for each `_placetype`
-- Create new “joinme” field on each Quattroshapes `_placetype` shapefile ('lower name' + placetype + isocode + centoid lat, whole degree + centroid long, whole degree)
+- Create new “joinme” field on each Quattroshapes `_placetype` shapefile ('lower name' + placetype + isocode + centoid lat + centroid long)
 - Join Quattroshapes point file to polygon shapefile using "joinme" field
+
+**Joining and copying attribtues:**
+
 - Copy `qs_id` field from Quattroshapes point file to polygon file
 - Query polygon file to display features where `qs_id` is `NULL`
 - Join by attributes (target layer is polygon shapefile)
@@ -13,6 +18,7 @@ This wiki is meant to act as a walk-through for joining Quattroshapes points to 
 - New shapefile with location join added to TOC
 
 **To the new shapefile:**
+
 - Add levenstein distance column
 - Add length(name) column
 - Add length(admin1) column
