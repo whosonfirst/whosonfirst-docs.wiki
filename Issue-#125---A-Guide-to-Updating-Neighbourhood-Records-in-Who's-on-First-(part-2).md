@@ -31,7 +31,7 @@ _Image: SF OpenData neighbourhoods projected in QGIS, purple representing new re
 
 _Note: Our data source for San Francisco included large parks as separate neighbourhood shapes (see: Golden Gate Park, McLaren Park), but some authoritative data sources do not include large parks and open spaces as individual neighbourhoods. If this is the case in your locality, you'll need to split large parks from their current neighbourhood shape, creating new neighbourhood shapes for them. As a general rule, parks over one million square meters (roughly 250 acres) should have their own neighbourhood record. Because the authoritative shapes will be modified when creating new park shapes, set the `src:geom` field to `mapzen` (or another chosen name that is different from the authoritative source)._
 
-The SF OpenData source contained 117 neighbourhood records, four of which were combimation names. 
+The SF OpenData source contained 117 neighbourhood records, four of which were combination names. 
 
 * `Aquatic Park / Ft. Mason`
 * `Downtown / Union Square`
