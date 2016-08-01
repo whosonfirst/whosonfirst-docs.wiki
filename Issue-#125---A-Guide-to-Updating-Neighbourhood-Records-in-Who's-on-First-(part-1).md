@@ -61,6 +61,8 @@ In this section, you will:
 * **Collect** a .geojson file for all neighbourhoods in your locality (city)
 * Add your .geojson file to a QGIS document for **review**
 
+_If you are working from a Windows machine, please check out our [Windows User Guide](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---Windows-User-Guide). Windows users may experience hiccups when installing certain repositories, packages, or scripts, as this tutorial was written to guide a Mac user. Please [let us know](stephen.epps@mapzen.com) if we've missed a step!_
+
 If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" with a .geojson file that includes WOF neighbourhoods records for your locality (please [email us](stephen.epps@mapzen.com)). 
 
 However, if you do want to build from source...
@@ -177,7 +179,7 @@ Examples of neighbourhoods that WOF did not have at the time of import are `Bret
 In this section, you will:
 
 - **Verify** data from your authoritative source
-- **Develop** an action plan to modift data
+- **Develop** an action plan to modify data
 
 Remember - not all of the existing neighbourhood records matched to an SF OpenData geometry (96 new records were given existing IDs, but there were 156 existing neighbourhood records). This begs the question: *What should happen to the 60 leftover neighbourhood records?* 
 
@@ -201,7 +203,7 @@ Once we've retrieved all existing WOF neighbourhood shapes in San Francisco, the
 
 * **1 - Neighbourhood.** _Valid neighbourhood record. Both datasets agree this is a neighbourhood, probably needs a new shape and name._
 * **2 - Reclassify up to macrohood.** _Neighbourhood records that will become macrohood records._
-* **3 - Reclassigy down to microhoods.** _Neighbourhood records that will be reclassified as microhood records. WOF records not in SF OpenData that are smaller than the surrounding neighbourhood should change placetypes to microhood._
+* **3 - Reclassify down to microhoods.** _Neighbourhood records that will be reclassified as microhood records. WOF records not in SF OpenData that are smaller than the surrounding neighbourhood should change placetypes to microhood._
 * **4 - Reclassify down to microhoods... maybe.** _Needs more investigation. Probably change placetype to a microhood._
 * **5 - Deprecate neighbourhood.** _Invalid record, should be "deprecated" and "superseded" in WOF. Everyone agrees this neighbourhood is an error._
 
