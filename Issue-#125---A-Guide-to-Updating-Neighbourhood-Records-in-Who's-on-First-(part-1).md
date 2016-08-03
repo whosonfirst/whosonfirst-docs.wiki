@@ -67,7 +67,7 @@ If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" w
 
 However, if you do want to build from source...
 
-* Run `git checkout` the [WOF Data repository](www.github.com/whosonfirst/whosonfirst-data) and [WOF Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils/tree/master/scripts). _Note the PATH of those repos, and update in the script snippet below._
+* Run `git checkout` the [WOF Data repository](https://github.com/whosonfirst/whosonfirst-data) and [WOF Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils). _Note the PATH of those repos, and update in the script snippet below._
 * Run the `install` script in whosonfirst-utils repository.
 * Then, do the following...
 
