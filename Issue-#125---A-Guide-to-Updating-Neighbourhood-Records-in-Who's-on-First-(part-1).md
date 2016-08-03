@@ -73,9 +73,9 @@ However, if you do want to build from source...
 
 Entering the following string in the terminal from the whosonfirst-utils repository's `scripts` folder allows us to collect San Francisco's neighbourhoods as a single .geojson file:
 
->_python wof-csv-to-feature-collection -p path/to/whosonfirst-data/data -c path/to/whosonfirst-data/meta/wof-neighbourhood-latest.csv -o ~/Desktop/SFNeighbourhoods.geojson --slim --slim-template full -f 85922583_
+>_python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-neighbourhood-latest.csv --aliases /usr/local/mapzen/whosonfirst-properties/aliases/property_aliases.json -o ~/Desktop/Ventura_Neighbourhoods.geojson --slim --slim-template external_editor -f 85922583_
 
-<img width="600" alt="San Francisco neighbourhood records in WOF" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/terminal_shot.png">
+<img width="600" alt="San Francisco neighbourhood records in WOF" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/terminal_comm.png">
 
 _Image: Data collection script in the terminal._
 
@@ -86,14 +86,15 @@ _Note: The trailing number `85922583` at the end of this script is the WOF ID fo
 To better understand what we're requesting of our command, here is a breakdown of exactly what is included:
 
 * **`python`**  Used to invoke python
-* **`wof-csv-to-feature-collection`**  The python script that collects WOF records
-* **`-p /usr/local/mapzen/whosonfirst-data/data`** sets the path to the local copy of all the WOF data. You will need to update this PATH depending on where you checked the file out.
-* **`-c /usr/local/mapzen/whosonfirst-data/meta/wof-neighbourhood-latest.csv`** The metafile for the placetype you are interested in - neighbourhood. You will need to update this PATH depending on where you checked the file out.
-* **`-o ~/Desktop/SFNeighbourhoods.geojson`** Your output file
-* **`--slim`** Option parser to limit property export to subset (roughly those in the CSV file) and reduce file size
-* **`--slim-template`** Option parser to trim key names to fit Esri Shapefile format (10 charachter length limit)
-* **`full`** Return all attribute fields
-* **`-f 85922583`** ID of the locality you need neighbourhood records for, found by searching our [Spelunker](https://whosonfirst.mapzen.com/spelunker)
+* **`wof-csv-to-feature-collection`**  The python script that collects WOF records.
+* **`-p /PATH/whosonfirst-data/data`** sets the path to the local copy of all the WOF data. You will need to update this PATH depending on where you checked the file out.
+* **`-c /PATH/whosonfirst-data/meta/wof-neighbourhood-latest.csv`** The metafile for the placetype you are interested in - neighbourhood. You will need to update this PATH depending on where you checked the file out.
+* **`--aliases /usr/local/mapzen/whosonfirst-properties/aliases/property_aliases.json`** Pulling in various aliases for attribute fields for your output file.
+* **`-o ~/Desktop/SFNeighbourhoods.geojson`** Your output file.
+* **`--slim`** Option parser to limit property export to subset (roughly those in the CSV file) and reduce file size.
+* **`--slim-template`** Option parser to trim key names to fit Esri Shapefile format (10 charachter length limit).
+* **`external_editor`** Return only necessary attribute fields for neighbourhood edits. 
+* **`-f 85922583`** ID of the locality you need neighbourhood records for, found by searching our [Spelunker](https://whosonfirst.mapzen.com/spelunker).
 
 From the WOF repository for San Francisco, a total of **156** records for neighbourhoods were collected. QGIS was used to preview Who’s On First neighbourhood shapes (below). 
 
