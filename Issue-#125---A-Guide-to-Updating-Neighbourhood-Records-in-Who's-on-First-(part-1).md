@@ -67,8 +67,9 @@ If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" w
 
 However, if you do want to build from source...
 
-* Run `git checkout` the [WOF Data repository](https://github.com/whosonfirst/whosonfirst-data) and [WOF Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils). _Note the PATH of those repos, and update in the script snippet below._
+* Run `git checkout` on the [WOF Data repository](https://github.com/whosonfirst/whosonfirst-data), [WOF Properties repository](https://github.com/whosonfirst/whosonfirst-properties), and [WOF Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils). _Note the PATH of those repos, and update in the script snippet below._
 * Run the `install` script in whosonfirst-utils repository.
+* Open the `wof-csv-to-feature-collection.py` script in your `Utils` repo. Update line 63 with your local filepath.
 * Then, do the following...
 
 Entering the following string in the terminal from the whosonfirst-utils repository's `scripts` folder allows us to collect San Francisco's neighbourhoods as a single .geojson file:
