@@ -75,7 +75,7 @@ Entering the following string in the terminal from the whosonfirst-utils reposit
 
 >_python wof-csv-to-feature-collection -p /usr/local/mapzen/whosonfirst-data/data -c /usr/local/mapzen/whosonfirst-data/meta/wof-neighbourhood-latest.csv --aliases /usr/local/mapzen/whosonfirst-properties/aliases/property_aliases.json -o ~/Desktop/Ventura_Neighbourhoods.geojson --slim --slim-template external_editor -f 85922583_
 
-<img width="600" alt="San Francisco neighbourhood records in WOF" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/terminal_comm.png">
+<img width="600" alt="San Francisco neighbourhood records in WOF" src="https://mapzen-assets.s3.amazonaws.com/images/sf-neighbourhood-updates/terminal_command.png">
 
 _Image: Data collection script in the terminal._
 
