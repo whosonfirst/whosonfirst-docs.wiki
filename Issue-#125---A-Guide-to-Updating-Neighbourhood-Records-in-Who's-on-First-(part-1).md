@@ -26,9 +26,9 @@ This tutorial addresses the issues we found with San Francisco's neighbourhoods 
 
 **What are your options when updating neighbourhoods?**
 
-* Notice just one neighbourhood that needs cleaning up? File a [Github issue](https://github.com/whosonfirst/whosonfirst-data/issues), or [email us](stephen.epps@mapzen.com). _[See something, say something.]_
+* Notice just one neighbourhood that needs cleaning up? File a [Github issue](https://github.com/whosonfirst/whosonfirst-data/issues), or [email us](mailto:stephen.epps@mapzen.com). _[See something, say something.]_
 * Notice an open dataset of administrative data? Open an [issue](https://github.com/whosonfirst/whosonfirst-data/issues/new) in our WOF repository. 
-* Still interested but confused about all this Github and WOF-isms? We can send you a "starter kit" that includes your requested neighbourhoods. [Email us](stephen.epps@mapzen.com).
+* Still interested but confused about all this Github and WOF-isms? We can send you a "starter kit" that includes your requested neighbourhoods. [Email us](mailto:stephen.epps@mapzen.com).
 * Follow the instructions below and send us a [pull request](https://github.com/whosonfirst/whosonfirst-data/pulls).
 
 **Key terms:**
@@ -61,9 +61,9 @@ In this section, you will:
 * **Collect** a .geojson file for all neighbourhoods in your locality (city)
 * Add your .geojson file to a QGIS document for **review**
 
-_If you are working from a Windows machine, please check out our [Windows User Guide](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---Windows-User-Guide). Windows users may experience hiccups when installing certain repositories, packages, or scripts, as this tutorial was written to guide a Mac user. Please [let us know](stephen.epps@mapzen.com) if we've missed a step!_
+_If you are working from a Windows machine, please check out our [Windows User Guide](https://github.com/whosonfirst/whosonfirst-docs/wiki/Issue-%23125---Windows-User-Guide). Windows users may experience hiccups when installing certain repositories, packages, or scripts, as this tutorial was written to guide a Mac user. Please [let us know](mailto:stephen.epps@mapzen.com) if we've missed a step!_
 
-If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" with a .geojson file that includes WOF neighbourhoods records for your locality (please [email us](stephen.epps@mapzen.com)). 
+If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" with a .geojson file that includes WOF neighbourhoods records for your locality (please [email us](mailto:stephen.epps@mapzen.com)). 
 
 However, if you do want to build from source...
 
