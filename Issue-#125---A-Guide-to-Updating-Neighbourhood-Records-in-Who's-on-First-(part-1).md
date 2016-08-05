@@ -65,7 +65,7 @@ If you'd like to bypass this step, Mapzen is happy to send you a "starter kit" w
 
 However, if you do want to build from source...
 
-_Note: Window's users should ensure they have Powershell 3.0 before beginning any GitHub work from your terminal. Powershell 3.0 can be found [here](https://www.microsoft.com/en-us/download/details.aspx?id=34595)._
+_Note: Windows users should ensure they have Powershell 3.0 before beginning any GitHub work from the terminal. A Powershell 3.0 download can be found [here](https://www.microsoft.com/en-us/download/details.aspx?id=34595). Additionally, all users should ensure they have `setuptools` for Python by [downloading](https://pypi.python.org/pypi/setuptools) Python 2.7 (or a more current version) and `GDAL 2.1` by [downloading](http://www.qgis.org/en/site/) QGIS 2.14 (or a more current version)._
 
 * Run `git checkout` on the [WOF Data repository](https://github.com/whosonfirst/whosonfirst-data), [WOF Properties repository](https://github.com/whosonfirst/whosonfirst-properties), and [WOF Utils repository](https://github.com/whosonfirst/py-mapzen-whosonfirst-utils). _Note the PATH of those repos, and update in the script snippet below._
 * Run the `install` script in whosonfirst-utils repository.
